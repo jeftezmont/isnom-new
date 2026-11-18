@@ -16,6 +16,9 @@ export default defineConfig({
 			MENSAJES: bindings.kv(),
 			// Máximo 3 envíos por minuto por IP
 			LIMITE: bindings.rateLimit({ namespace: "1001", simple: { limit: 3, period: 60 } }),
+			// Aviso por correo de cada mensaje (Resend, dominio isnom.org verificado)
+			CORREO_DE: bindings.text("Sitio ISNOM <web@isnom.org>"),
+			CORREO_PARA: bindings.text("hola@isnom.org"),
 		},
 		domains: ["new.isnom.dev"],
 	},
