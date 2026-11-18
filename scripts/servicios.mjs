@@ -830,7 +830,7 @@ ${metaOG({ url: urlDe(s), titulo: `${s.nombre} · ISNOM`, desc: s.lead, img: `/i
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Karla:wght@400;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261116221556">
+<link rel="stylesheet" href="/css/site.css?v=CSSV">
 ${c ? faqLd(c) : ""}
 ${servicioLd(s)}
 </head>
@@ -948,7 +948,7 @@ ${footer()}
 for (const s of todos) {
 	const out = join(root, "public", ...urlDe(s).split("/").filter(Boolean), "index.html");
 	mkdirSync(dirname(out), { recursive: true });
-	writeFileSync(out, page(s));
+	writeFileSync(out, page(s).replaceAll("CSSV", (readFileSync(join(root, "index.html"), "utf8").match(/site\.css\?v=(\d+)/) ?? [, "1"])[1]));
 	console.log(urlDe(s));
 }
 
@@ -1057,7 +1057,7 @@ ${metaOG({ tipo: "article", url: urlCaso(k), titulo: `${k.nombre} · Caso · ISN
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Karla:wght@400;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261116221556CSSV">
+<link rel="stylesheet" href="/css/site.css?v=CSSV">
 ${ld({
 	"@context": "https://schema.org",
 	"@graph": [
@@ -1214,7 +1214,7 @@ ${metaOG({ url: "/contacto/", titulo: "Contacto · ISNOM", desc: "Cuéntanos tu 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Karla:wght@400;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261116221556CSSV">
+<link rel="stylesheet" href="/css/site.css?v=CSSV">
 ${ld({
 	"@context": "https://schema.org",
 	"@type": "ContactPage",
@@ -1547,3 +1547,9 @@ ${casos.map((k) => `- [${k.nombre}](${abs(urlCaso(k))}): ${k.descripcion}`).join
 	console.log(`SEO: ${OCULTO ? "OCULTO (no indexable)" : "PÚBLICO"} · ${urls.length} URLs`);
 }
 
+// 404: misma versión de estilos que la portada
+{
+	const v = (readFileSync(join(root, "index.html"), "utf8").match(/site\.css\?v=(\d+)/) ?? [, "1"])[1];
+	const p404 = join(root, "public", "404.html");
+	writeFileSync(p404, readFileSync(p404, "utf8").replace(/site\.css\?v=\d+/, `site.css?v=${v}`));
+}
