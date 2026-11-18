@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Karla:wght@400;700&display=swap">
 <link rel="preload" as="font" type="font/otf" href="/fonts/chaney-ultraextended.otf" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261118024540">
+<link rel="stylesheet" href="/css/site.css?v=20261118024936">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -175,7 +175,10 @@
 <section id="proyectos" class="section">
   <div class="section-head">
     <h2 class="h2">Casos reales</h2>
-    <a class="label" href="#proyectos">Ver todos los proyectos →</a>
+    <div class="slider-nav" aria-label="Mover casos">
+      <button type="button" class="slider-btn" data-dir="-1" aria-label="Casos anteriores">←</button>
+      <button type="button" class="slider-btn" data-dir="1" aria-label="Más casos">→</button>
+    </div>
   </div>
   <div id="productos" class="cases cases2">
 <!-- casos:inicio -->
@@ -368,6 +371,25 @@
   menu.addEventListener('click', function (e) {
     if (e.target.closest('a')) { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
   });
+})();
+</script>
+<script>
+(function () {
+  var pista = document.querySelector('.cases2');
+  if (!pista) return;
+  var botones = document.querySelectorAll('.slider-btn');
+  function paso() { var c = pista.querySelector('.case'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(pista).columnGap || 0) : pista.clientWidth; }
+  function estado() {
+    var max = pista.scrollWidth - pista.clientWidth - 2;
+    botones[0].disabled = pista.scrollLeft <= 2;
+    botones[1].disabled = pista.scrollLeft >= max;
+  }
+  botones.forEach(function (b) {
+    b.addEventListener('click', function () { pista.scrollBy({ left: paso() * Number(b.dataset.dir), behavior: 'smooth' }); });
+  });
+  pista.addEventListener('scroll', function () { window.requestAnimationFrame(estado); }, { passive: true });
+  window.addEventListener('resize', estado);
+  estado();
 })();
 </script>
 <script src="/js/typed.js?v=202611160207" defer></script>
