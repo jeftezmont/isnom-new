@@ -1,14 +1,6 @@
-# Sitio en preparación: no indexar hasta el lanzamiento en https://isnom.org
-# Vistas previas al compartir enlaces
-User-agent: facebookexternalhit
-User-agent: Facebot
-User-agent: Twitterbot
-User-agent: LinkedInBot
-User-agent: WhatsApp
-User-agent: TelegramBot
-User-agent: Slackbot-LinkExpanding
-User-agent: Discordbot
+# ISNOM · https://isnom.org
+# Buscadores y asistentes de IA son bienvenidos.
+User-agent: *
 Allow: /
 
-User-agent: *
-Disallow: /
+Sitemap: https://isnom.org/sitemap.xml

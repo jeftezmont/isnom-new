@@ -20,6 +20,6 @@ export default defineConfig({
 			CORREO_DE: bindings.text("Sitio ISNOM <web@isnom.org>"),
 			CORREO_PARA: bindings.text("hola@isnom.org"),
 		},
-		domains: ["new.isnom.dev"],
+		domains: ["isnom.org", "new.isnom.dev"],
 	},
 });

@@ -6,7 +6,7 @@
 //
 // Para lanzar: cambia OCULTO a false, cambia `domains` en cloudflare.config.ts a isnom.org
 // y ejecuta `npm run deploy`.
-export const OCULTO = true;
+export const OCULTO = false;
 
 // Dominio definitivo: canonical, Open Graph, datos estructurados, sitemap y llms.txt ya apuntan aquí.
 export const SITIO = "https://isnom.org";
