@@ -1,26 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 830" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Construcción de una marca: retícula, tipografía y paleta de color">
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#dcdccf" stroke-width="1"/>
-    </pattern>
-    <pattern id="grid5" width="200" height="200" patternUnits="userSpaceOnUse">
-      <path d="M200 0H0V200" fill="none" stroke="#c9caba" stroke-width="1.2"/>
-    </pattern>
-  </defs>
-  <style>
-    .t{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
-    .m{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:15px;letter-spacing:1px;fill:#6b6b6b}
-    .g{fill:none;stroke:#6b7339;stroke-width:1.5}
-    .d{fill:none;stroke:#6b7339;stroke-width:1.5;stroke-dasharray:6 7}
-    .k{fill:none;stroke:#000;stroke-width:1.5}
-  </style>
-
-  <rect width="2400" height="830" fill="#f4f3ec"/>
-  <rect width="2400" height="830" fill="url(#grid)"/>
-  <rect width="2400" height="830" fill="url(#grid5)"/>
-
-  <!-- Izquierda: espécimen tipográfico -->
-  <g transform="translate(150 0)">
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dcdccf" stroke-width="1"/></pattern>
+<pattern id="grid5" width="200" height="200" patternUnits="userSpaceOnUse"><path d="M200 0H0V200" fill="none" stroke="#c9caba" stroke-width="1.2"/></pattern>
+<marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#000"/></marker>
+</defs>
+<style>.t{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}.m{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:15px;letter-spacing:1px;fill:#6b6b6b}.g{fill:none;stroke:#6b7339;stroke-width:1.5}.d{fill:none;stroke:#6b7339;stroke-width:1.5;stroke-dasharray:6 7}.k{fill:none;stroke:#000;stroke-width:1.5}</style>
+<rect width="2400" height="830" fill="#f4f3ec"/><rect width="2400" height="830" fill="url(#grid)"/><rect width="2400" height="830" fill="url(#grid5)"/>
+<g data-g="izq" transform="translate(-40.0 -36.2)">  <g transform="translate(150 0)">
     <line x1="0" y1="560" x2="560" y2="560" class="k"/>
     <line x1="0" y1="300" x2="560" y2="300" class="d"/>
     <line x1="0" y1="404" x2="560" y2="404" class="d"/>
@@ -31,9 +17,7 @@
     <text x="0" y="660" class="m">INTER · MEDIUM · 500</text>
     <text x="0" y="690" class="m">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ 0123456789</text>
   </g>
-
-  <!-- Centro: construcción del símbolo -->
-  <g transform="translate(1200 415)">
+</g><g data-g="centro" transform="translate(0.0 0.0)">  <g transform="translate(1200 415)">
     <circle r="330" class="d"/>
     <circle r="204" class="d"/>
     <line x1="-420" y1="0" x2="420" y2="0" class="d"/>
@@ -67,9 +51,7 @@
     <text x="272" y="5" class="m">2X</text>
     <text x="-330" y="-350" class="m">ÁREA DE PROTECCIÓN · 0.5X</text>
   </g>
-
-  <!-- Derecha: paleta -->
-  <g transform="translate(1720 150)">
+</g><g data-g="der" transform="translate(42.8 -21.5)">  <g transform="translate(1720 150)">
     <g transform="rotate(-8 260 260)">
       <rect x="40" y="40" width="440" height="150" fill="#000"/>
       <text x="64" y="76" class="m" fill="#fff" style="fill:#fff">#000000 · NEGRO</text>
@@ -87,9 +69,6 @@
       <text x="64" y="466" class="m">#FFFFFF · BLANCO</text>
     </g>
   </g>
-
-  <!-- Estrella / marca de registro -->
-  <g transform="translate(2290 80)" fill="#6b7339"><path d="M0-14L14 0L0 14L-14 0Z"/></g>
-  <g class="k" transform="translate(110 80)"><circle r="16"/><line x1="-26" y1="0" x2="26" y2="0"/><line x1="0" y1="-26" x2="0" y2="26"/></g>
-  <g class="k" transform="translate(2290 750)"><circle r="16"/><line x1="-26" y1="0" x2="26" y2="0"/><line x1="0" y1="-26" x2="0" y2="26"/></g>
+</g>
+<path transform="translate(2290 80)" d="M0-14L14 0L0 14L-14 0Z" fill="#6b7339"/><g class="k" transform="translate(110 80)"><circle r="16"/><line x1="-26" y1="0" x2="26" y2="0"/><line x1="0" y1="-26" x2="0" y2="26"/></g><g class="k" transform="translate(2290 750)"><circle r="16"/><line x1="-26" y1="0" x2="26" y2="0"/><line x1="0" y1="-26" x2="0" y2="26"/></g>
 </svg>
