@@ -592,3 +592,8 @@ a.conste-item:hover,a.conste-item:focus-visible{background:var(--olive-claro);te
 @media (max-width:1100px){.cases2{scroll-padding-inline:var(--gutter)}}
 .btn-inv-line{background:transparent;color:var(--paper);border-color:var(--paper)}
 .btn-inv-line:hover{background:var(--paper);color:var(--ink);text-decoration:none}
+/* Clientes: filas centradas para que una fila incompleta no quede cargada a la izquierda */
+.clients{display:flex;flex-wrap:wrap;justify-content:center;column-gap:0}
+.clients li{flex:0 0 calc(100% / 6);padding:0 12px;box-sizing:border-box}
+@media (max-width:1100px){.clients li{flex-basis:20%}}
+@media (max-width:720px){.clients li{flex-basis:50%}}
