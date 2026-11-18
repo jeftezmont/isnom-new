@@ -597,3 +597,9 @@ a.conste-item:hover,a.conste-item:focus-visible{background:var(--olive-claro);te
 .clients li{flex:0 0 calc(100% / 6);padding:0 12px;box-sizing:border-box}
 @media (max-width:1100px){.clients li{flex-basis:20%}}
 @media (max-width:720px){.clients li{flex-basis:50%}}
+/* Identidad con dos colores (Meneses Jaime) y láminas blancas con borde */
+.id-colores:has(.id-color:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.id-colores:has(.id-color:nth-child(2):last-child) .id-color{aspect-ratio:16/9}
+.id-aplicacion{border:1px solid var(--line)}
+/* Casos en la portada: 3 por fila en computadora (6 casos = 2 filas) */
+@media (min-width:1101px){.cases2{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;row-gap:48px}}

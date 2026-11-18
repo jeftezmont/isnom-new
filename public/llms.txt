@@ -29,6 +29,7 @@ Grupo ISNOM es un estudio en México que reúne en un solo equipo tecnología, d
 - [MIRSA Autopartes](https://isnom.org/proyectos/mirsa-autopartes/): Caso de ISNOM: sitio web bilingüe (español e inglés) hecho para vender, para MIRSA Autopartes, fabricante e importador mexicano de autopartes de reposición para distribuidores y mayoristas.
 - [Shalah](https://isnom.org/proyectos/shalah/): Caso de ISNOM: Shalah, plataforma propia para enviar y compartir archivos grandes con enlaces privados, almacenamiento en Google Drive, Dropbox o servidor propio, passkeys y avisos por correo.
 - [Semillita](https://isnom.org/proyectos/semillita/): Caso de ISNOM: identidad visual de Semillita, proyecto de enseñanza para niños desde una perspectiva cristiana, con crianza respetuosa y escuela en casa.
+- [Meneses Jaime](https://isnom.org/proyectos/meneses-jaime/): Caso de ISNOM: identidad visual de Meneses Jaime, despacho contable de contabilidad y asesoría fiscal, con monograma MJ, tipografía Klein y sistema monocromo.
 - [Mosaic México](https://isnom.org/proyectos/mosaic-mexico/): Caso de ISNOM: configuración y optimización de punta a punta de la red de Mosaic México en Polanco, Ciudad de México, con gateway, switch PoE y wifi por zonas administrados desde un solo panel.
 - [jeftezmont.me](https://isnom.org/proyectos/jeftezmont/): Caso de ISNOM: jeftezmont.me, sitio personal con blog y podcast construido sobre isnomCMS, un CMS propio en PHP y MySQL con roles, passkeys, 2FA, RSS para podcasts y respaldos.
 
