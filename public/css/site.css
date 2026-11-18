@@ -590,3 +590,5 @@ a.conste-item:hover,a.conste-item:focus-visible{background:var(--olive-claro);te
 .conste li:nth-child(n+4){grid-column:span 3}
 }
 @media (max-width:1100px){.cases2{scroll-padding-inline:var(--gutter)}}
+.btn-inv-line{background:transparent;color:var(--paper);border-color:var(--paper)}
+.btn-inv-line:hover{background:var(--paper);color:var(--ink);text-decoration:none}

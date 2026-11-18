@@ -933,7 +933,7 @@ ${otros.map((o) => `    <a href="${urlDe(o)}"><span>${esc(o.nombre)}</span><span
     <div class="cta-side">
       <p class="lead">${s === techSupply ? "Dinos qué equipo necesitas y para qué." : "Cuéntanos qué necesitas."} Te respondemos con una propuesta de siguiente paso.</p>
       <a class="btn btn-inv" href="/contacto/">${s === techSupply ? "Pedir cotización" : "Cuéntanos tu proyecto"}</a>
-      <p class="label contacto-directo"><a class="js-mail" data-u="hola" data-d="isnom.org" href="/contacto/">hola [arroba] isnom.org</a> · <a class="js-wa" data-n="575555816525" href="/contacto/">WhatsApp</a></p>
+      <p class="label contacto-directo"><a class="js-mail" data-u="hola" data-d="isnom.org" href="/contacto/">hola [arroba] isnom.org</a> · <a class="js-wa" data-n="722782456525" href="/contacto/">WhatsApp</a></p>
     </div>
   </div>
 </section>
@@ -1181,7 +1181,7 @@ ${k.galeria.map(([src, w, h, alt]) => `    <figure><img src="${src}" width="${w}
     <div class="cta-side">
       <p class="lead">Cuéntanos qué hace tu empresa y a quién le vende. Te respondemos con una propuesta de siguiente paso.</p>
       <a class="btn btn-inv" href="/contacto/">Cuéntanos tu proyecto</a>
-      <p class="label contacto-directo"><a class="js-mail" data-u="hola" data-d="isnom.org" href="/contacto/">hola [arroba] isnom.org</a> · <a class="js-wa" data-n="575555816525" href="/contacto/">WhatsApp</a></p>
+      <p class="label contacto-directo"><a class="js-mail" data-u="hola" data-d="isnom.org" href="/contacto/">hola [arroba] isnom.org</a> · <a class="js-wa" data-n="722782456525" href="/contacto/">WhatsApp</a></p>
     </div>
   </div>
 </section>
@@ -1273,10 +1273,26 @@ ${grupos.map((g) => `            <optgroup label="${esc(g.nombre)}">${todos.filt
   </div>
   <aside class="contacto-datos" aria-label="Datos de contacto">
     <div><span class="label">Correo</span><a class="h3s js-mail" data-u="hola" data-d="isnom.org" href="#">hola [arroba] isnom.org</a><a class="js-mail" data-u="jefte" data-d="isnom.org" href="#">jefte [arroba] isnom.org</a></div>
-    <div><span class="label">Teléfono y WhatsApp</span><a class="h3s js-tel" data-n="575555816525" href="#">+52 56 [número protegido]</a><a class="js-wa" data-n="575555816525" href="#">Escríbenos por WhatsApp →</a></div>
+    <div><span class="label">Teléfono y WhatsApp</span><a class="h3s js-tel" data-n="722782456525" href="#">+52 56 [número protegido]</a><a class="js-wa" data-n="722782456525" href="#">Escríbenos por WhatsApp →</a></div>
     <div><span class="label">Estudio</span><span>And. 28 del Temoluco, Ciudad de México</span></div>
     <div><span class="label">Redes</span><a href="https://www.instagram.com/isnommedia/" target="_blank" rel="noopener">Instagram · @isnommedia</a></div>
   </aside>
+</section>
+
+<section class="cta" aria-labelledby="cta-titulo">
+  <div class="grid">
+    <div class="cta-head">
+      <span class="label">Mientras tanto</span>
+      <h2 class="display" id="cta-titulo">Mira cómo hacemos ruido.</h2>
+    </div>
+    <div class="cta-side">
+      <p class="lead">Mientras te respondemos, revisa nuestros casos reales y los servicios con los que le damos forma a las ideas.</p>
+      <div class="actions">
+        <a class="btn btn-inv" href="/#proyectos">Ver casos reales</a>
+        <a class="btn btn-inv-line" href="/#servicios">Ver servicios</a>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 
