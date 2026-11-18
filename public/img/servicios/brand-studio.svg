@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 830" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Construcción de una marca: retícula, tipografía y paleta de color">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#dcdccf" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid5" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M200 0H0V200" fill="none" stroke="#c9caba" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <style>
+    .t{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+    .m{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:15px;letter-spacing:1px;fill:#6b6b6b}
+    .g{fill:none;stroke:#6b7339;stroke-width:1.5}
+    .d{fill:none;stroke:#6b7339;stroke-width:1.5;stroke-dasharray:6 7}
+    .k{fill:none;stroke:#000;stroke-width:1.5}
+  </style>
+
+  <rect width="2400" height="830" fill="#f4f3ec"/>
+  <rect width="2400" height="830" fill="url(#grid)"/>
+  <rect width="2400" height="830" fill="url(#grid5)"/>
+
+  <!-- Izquierda: espécimen tipográfico -->
+  <g transform="translate(150 0)">
+    <line x1="0" y1="560" x2="560" y2="560" class="k"/>
+    <line x1="0" y1="300" x2="560" y2="300" class="d"/>
+    <line x1="0" y1="404" x2="560" y2="404" class="d"/>
+    <text x="0" y="590" class="m">BASELINE</text>
+    <text x="0" y="290" class="m">CAP HEIGHT</text>
+    <text x="0" y="394" class="m">X-HEIGHT</text>
+    <text x="24" y="560" class="t" font-size="360" font-weight="500" letter-spacing="-18" fill="#000">Aa</text>
+    <text x="0" y="660" class="m">INTER · MEDIUM · 500</text>
+    <text x="0" y="690" class="m">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ 0123456789</text>
+  </g>
+
+  <!-- Centro: construcción del símbolo -->
+  <g transform="translate(1200 415)">
+    <circle r="330" class="d"/>
+    <circle r="204" class="d"/>
+    <line x1="-420" y1="0" x2="420" y2="0" class="d"/>
+    <line x1="0" y1="-400" x2="0" y2="400" class="d"/>
+    <line x1="-290" y1="-290" x2="290" y2="290" class="d"/>
+    <line x1="-290" y1="290" x2="290" y2="-290" class="d"/>
+    <rect x="-204" y="-204" width="408" height="408" class="g"/>
+
+    <!-- Símbolo: cuarto de círculo + cuadrado + punto -->
+    <path d="M-204 204V-204A408 408 0 0 1 204 204Z" fill="#6b7339"/>
+    <rect x="0" y="0" width="204" height="204" fill="#000"/>
+    <circle cx="102" cy="-102" r="52" fill="#e3e6cf"/>
+
+    <!-- puntos de anclaje -->
+    <g fill="#f4f3ec" stroke="#000" stroke-width="2">
+      <rect x="-211" y="-211" width="14" height="14"/>
+      <rect x="197" y="-211" width="14" height="14"/>
+      <rect x="-211" y="197" width="14" height="14"/>
+      <rect x="197" y="197" width="14" height="14"/>
+      <rect x="-7" y="-7" width="14" height="14"/>
+    </g>
+
+    <!-- cotas -->
+    <g class="k">
+      <line x1="-204" y1="250" x2="0" y2="250"/><line x1="-204" y1="240" x2="-204" y2="260"/><line x1="0" y1="240" x2="0" y2="260"/>
+      <line x1="0" y1="250" x2="204" y2="250"/><line x1="204" y1="240" x2="204" y2="260"/>
+      <line x1="250" y1="-204" x2="250" y2="204"/><line x1="240" y1="-204" x2="260" y2="-204"/><line x1="240" y1="204" x2="260" y2="204"/>
+    </g>
+    <text x="-102" y="282" class="m" text-anchor="middle">X</text>
+    <text x="102" y="282" class="m" text-anchor="middle">X</text>
+    <text x="272" y="5" class="m">2X</text>
+    <text x="-330" y="-350" class="m">ÁREA DE PROTECCIÓN · 0.5X</text>
+  </g>
+
+  <!-- Derecha: paleta -->
+  <g transform="translate(1720 150)">
+    <g transform="rotate(-8 260 260)">
+      <rect x="40" y="40" width="440" height="150" fill="#000"/>
+      <text x="64" y="76" class="m" fill="#fff" style="fill:#fff">#000000 · NEGRO</text>
+    </g>
+    <g transform="rotate(-3 260 260)">
+      <rect x="40" y="170" width="440" height="150" fill="#6b7339"/>
+      <text x="64" y="206" class="m" style="fill:#fff">#6B7339 · OLIVO</text>
+    </g>
+    <g transform="rotate(2 260 260)">
+      <rect x="40" y="300" width="440" height="150" fill="#e3e6cf" stroke="#000" stroke-width="1.5"/>
+      <text x="64" y="336" class="m" style="fill:#3d3d1f">#E3E6CF · OLIVO CLARO</text>
+    </g>
+    <g transform="rotate(6 260 260)">
+      <rect x="40" y="430" width="440" height="110" fill="#fff" stroke="#000" stroke-width="1.5"/>
+      <text x="64" y="466" class="m">#FFFFFF · BLANCO</text>
+    </g>
+  </g>
+
+  <!-- Estrella / marca de registro -->
+  <g transform="translate(2290 80)" fill="#6b7339"><path d="M0-14L14 0L0 14L-14 0Z"/></g>
+  <g class="k" transform="translate(110 80)"><circle r="16"/><line x1="-26" y1="0" x2="26" y2="0"/><line x1="0" y1="-26" x2="0" y2="26"/></g>
+  <g class="k" transform="translate(2290 750)"><circle r="16"/><line x1="-26" y1="0" x2="26" y2="0"/><line x1="0" y1="-26" x2="0" y2="26"/></g>
+</svg>

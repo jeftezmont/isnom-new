@@ -20,6 +20,7 @@ const servicios = [
 		titulo: "Sitios rápidos y fáciles de administrar",
 		lead: "Páginas corporativas, sitios con gestor de contenidos y tiendas en línea pensadas para crecer contigo.",
 		tags: "Páginas · CMS · Tiendas",
+		imagen: ["/img/servicios/sitios-y-plataformas-web.svg", "Sitio web en construcción: código, ventana de navegador y versión móvil"],
 		descripcion: "Páginas corporativas, sitios con gestor de contenidos y tiendas en línea.",
 		incluye: [
 			["Sitios corporativos", "Un sitio claro que explica lo que haces y convierte visitas en contactos."],
@@ -45,6 +46,7 @@ const servicios = [
 		titulo: "Sistemas y productos digitales hechos para ti",
 		lead: "ERP, CRM y productos SaaS construidos alrededor de cómo trabajas, de la idea a producción.",
 		tags: "ERP · CRM · SaaS · MVP",
+		imagen: ["/img/servicios/software-a-la-medida.svg", "Sistema a la medida: esquema de base de datos, panel con indicadores y tablero de tareas"],
 		descripcion: "ERP, CRM y productos SaaS construidos alrededor de cómo trabajas, de la idea a producción.",
 		incluye: [
 			["ERP", "Inventarios, compras, ventas y facturación en un mismo sistema."],
@@ -70,6 +72,7 @@ const servicios = [
 		titulo: "Menos trabajo repetitivo para tu equipo",
 		lead: "Agentes, flujos automatizados y asistentes internos conectados a tus herramientas y a tu información.",
 		tags: "Agentes · Flujos · Asistentes",
+		imagen: ["/img/servicios/automatizacion-con-ia.svg", "Flujo automatizado: un correo entra, un agente de IA lo clasifica y lo manda a cada sistema"],
 		descripcion: "Agentes, flujos automatizados y asistentes internos conectados a tus herramientas.",
 		incluye: [
 			["Agentes", "Resuelven tareas completas: responden, clasifican y dan seguimiento."],
@@ -95,6 +98,7 @@ const servicios = [
 		titulo: "Eventos que también suceden en línea",
 		lead: "Micrositios, registro de asistentes y transmisión en vivo para que tu evento funcione antes, durante y después del día.",
 		tags: "Micrositios · Registro · Streaming",
+		imagen: ["/img/servicios/eventos-digitales.svg", "Evento digital: registro con boleto, transmisión en vivo y chat de asistentes"],
 		descripcion: "Micrositios, registro de asistentes y streaming para eventos presenciales, híbridos y virtuales.",
 		incluye: [
 			["Micrositio del evento", "Programa, ponentes, sede y preguntas frecuentes en un sitio propio, listo para compartir."],
@@ -120,8 +124,8 @@ const servicios = [
 		titulo: "Marcas con carácter",
 		lead: "Damos forma a lo que te hace único y lo compartimos con el mundo.",
 		tags: "Identidad · Narrativa visual",
+		imagen: ["/img/servicios/brand-studio.svg", "Construcción de una marca: retícula, tipografía y paleta de color"],
 		descripcion: "Identidad y narrativa visual para marcas con carácter.",
-		imagen: ["/img/brand-studio.webp", "Muestras de color y tipografía sobre una mesa de trabajo de diseño"],
 		incluye: [
 			["Estrategia de marca", "Qué dices, a quién y por qué importa decirlo."],
 			["Identidad visual", "Logotipo, color, tipografía y los elementos que te hacen reconocible."],
@@ -146,6 +150,7 @@ const servicios = [
 		titulo: "Imágenes que cuentan tu historia",
 		lead: "Fotografía y video para marcas, artistas, iglesias y eventos, de la idea a la edición final.",
 		tags: "Fotografía · Video · Edición",
+		imagen: ["/img/servicios/foto-y-video.svg", "Visor de cámara con regla de tercios, punto de enfoque, tira de película y línea de tiempo de edición"],
 		descripcion: "Fotografía y video para marcas, artistas, iglesias y eventos, de la idea a la edición final.",
 		incluye: [
 			["Fotografía", "Retrato, producto, eventos y sesiones para marcas y artistas."],
@@ -171,6 +176,7 @@ const servicios = [
 		titulo: "Visuales que hacen que tu música se vea",
 		lead: "Visuales y animación 3D para artistas, músicos, iglesias, eventos y marcas.",
 		tags: "Visuales · 3D · Pantallas",
+		imagen: ["/img/servicios/visuales-y-3d.svg", "Visuales 3D: esfera en malla sobre un piso en perspectiva, cubo isométrico y pantalla LED"],
 		descripcion: "Visuales y animación 3D para artistas, músicos, iglesias, eventos y marcas.",
 		incluye: [
 			["Visuales para shows en vivo", "Contenido para pantallas que acompaña cada canción y cada momento del escenario."],
@@ -196,6 +202,7 @@ const servicios = [
 		titulo: "De la idea al tema terminado",
 		lead: "Producción, grabación, mezcla y masterización para artistas, iglesias y marcas.",
 		tags: "Producción · Grabación · Mezcla",
+		imagen: ["/img/servicios/produccion-musical.svg", "Producción musical: forma de onda, piano roll con notas y mezcladora con faders"],
 		descripcion: "Producción, grabación, mezcla y masterización para artistas, iglesias y marcas.",
 		incluye: [
 			["Producción", "Damos forma a tu canción: sonido, arreglos y dirección para que suene como la imaginas."],
@@ -221,6 +228,7 @@ const servicios = [
 		titulo: "Que se escuche claro y se vea increíble",
 		lead: "Diseño, instalación y operación de audio e iluminación para eventos, conciertos e iglesias.",
 		tags: "Sonido · Iluminación · En vivo",
+		imagen: ["/img/servicios/audio-e-iluminacion.svg", "Escenario en vivo: truss con luminarias, haces de luz sobre el escenario y torres de bocinas"],
 		descripcion: "Diseño, instalación y operación de audio e iluminación para eventos, conciertos e iglesias.",
 		incluye: [
 			["Sonido en vivo", "Audio para conferencias, conciertos y servicios, pensado para que todos escuchen bien."],
@@ -246,8 +254,8 @@ const servicios = [
 		titulo: "Lo que mantiene todo funcionando",
 		lead: "Soporte técnico, redes y servidores para que tus sistemas funcionen todos los días.",
 		tags: "Soporte técnico · Redes · Servidores",
+		imagen: ["/img/servicios/infraestructura-y-soporte.svg", "Infraestructura: diagrama de red, rack con switch y servidores, y terminal de monitoreo"],
 		descripcion: "Soporte técnico, redes y servidores para que tus sistemas funcionen todos los días.",
-		imagen: ["/img/infraestructura.webp", "Rack de servidores con cableado de red de colores"],
 		incluye: [
 			["Soporte técnico", "Mantenimiento preventivo y correctivo de equipos y sistemas."],
 			["Mesa de ayuda", "Atención a tu equipo cuando algo deja de funcionar."],
@@ -277,7 +285,7 @@ const techSupply = {
 	titulo: "Hardware y equipamiento con criterio",
 	lead: "Seleccionamos y distribuimos componentes tecnológicos confiables para construir, mantener y escalar tus sistemas.",
 	tags: "Hardware · Equipamiento · Licencias",
-	imagen: ["/img/tech-supply.webp", "Tarjeta electrónica verde con capacitores y conectores de colores, en primer plano"],
+	imagen: ["/img/servicios/tech-supply.svg", "Tarjeta de circuito con un procesador al centro, pistas, vías y componentes"],
 	descripcion: "Hardware, equipamiento y licencias para equipos personales, estaciones de trabajo, servidores e infraestructura empresarial, con asesoría técnica.",
 	pasos: [
 		"Entendemos para qué se usará el equipo y con qué cuentas hoy.",
@@ -918,7 +926,7 @@ ${s === techSupply ? "" : `    <li><a href="/#servicios">Servicios</a></li>\n`} 
 </section>
 ${s.imagen ? `
 <figure style="margin:0">
-  <img class="svc-img" src="${s.imagen[0]}" alt="${esc(s.imagen[1])}" width="1200" height="1200" fetchpriority="high">
+  <img class="svc-img" src="${s.imagen[0]}" alt="${esc(s.imagen[1])}" width="2400" height="830" fetchpriority="high">
 </figure>` : ""}
 
 ${c ? introSection(c) : ""}
