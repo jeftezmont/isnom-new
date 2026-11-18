@@ -1,0 +1,38 @@
+# ISNOM
+
+> Laboratorio creativo de tecnología y diseño en México. Construimos plataformas, sistemas y productos digitales, y creamos marcas, contenido y producción en vivo. Lema: «Sueña, crea, inspira.» Eslogan: «Haz ruido».
+
+Grupo ISNOM es un estudio en México que reúne en un solo equipo tecnología, diseño y producción. Trabaja con empresas, marcas, artistas, músicos, iglesias y organizadores de eventos.
+
+## Tecnología
+
+- [Sitios y plataformas web](https://isnom.org/servicios/sitios-y-plataformas-web/): Páginas corporativas, sitios con gestor de contenidos y tiendas en línea.
+- [Software a la medida](https://isnom.org/servicios/software-a-la-medida/): ERP, CRM y productos SaaS construidos alrededor de cómo trabajas, de la idea a producción.
+- [Automatización con IA](https://isnom.org/servicios/automatizacion-con-ia/): Agentes, flujos automatizados y asistentes internos conectados a tus herramientas.
+- [Eventos digitales](https://isnom.org/servicios/eventos-digitales/): Micrositios, registro de asistentes y streaming para eventos presenciales, híbridos y virtuales.
+
+## Creativo y producción
+
+- [Brand Studio](https://isnom.org/servicios/brand-studio/): Identidad y narrativa visual para marcas con carácter.
+- [Foto y video](https://isnom.org/servicios/foto-y-video/): Fotografía y video para marcas, artistas, iglesias y eventos, de la idea a la edición final.
+- [Visuales y 3D](https://isnom.org/servicios/visuales-y-3d/): Visuales y animación 3D para artistas, músicos, iglesias, eventos y marcas.
+- [Producción musical](https://isnom.org/servicios/produccion-musical/): Producción, grabación, mezcla y masterización para artistas, iglesias y marcas.
+- [Audio e iluminación](https://isnom.org/servicios/audio-e-iluminacion/): Diseño, instalación y operación de audio e iluminación para eventos, conciertos e iglesias.
+
+## Soporte y equipo
+
+- [Infraestructura y soporte](https://isnom.org/servicios/infraestructura-y-soporte/): Soporte técnico, redes y servidores para que tus sistemas funcionen todos los días.
+- [Tech Supply](https://isnom.org/tech-supply/): Hardware, equipamiento y licencias para equipos personales, estaciones de trabajo, servidores e infraestructura empresarial, con asesoría técnica.
+
+## Proyectos
+
+- [MIRSA Autopartes](https://isnom.org/proyectos/mirsa-autopartes/): Caso de ISNOM: sitio web bilingüe (español e inglés) hecho para vender, para MIRSA Autopartes, fabricante e importador mexicano de autopartes de reposición para distribuidores y mayoristas.
+- [Shalah](https://isnom.org/proyectos/shalah/): Caso de ISNOM: Shalah, plataforma propia para enviar y compartir archivos grandes con enlaces privados, almacenamiento en Google Drive, Dropbox o servidor propio, passkeys y avisos por correo.
+- [Semillita](https://isnom.org/proyectos/semillita/): Caso de ISNOM: identidad visual de Semillita, proyecto de enseñanza para niños desde una perspectiva cristiana, con crianza respetuosa y escuela en casa.
+- [Mosaic México](https://isnom.org/proyectos/mosaic-mexico/): Caso de ISNOM: configuración y optimización de punta a punta de la red de Mosaic México en Polanco, Ciudad de México, con gateway, switch PoE y wifi por zonas administrados desde un solo panel.
+- [jeftezmont.me](https://isnom.org/proyectos/jeftezmont/): Caso de ISNOM: jeftezmont.me, sitio personal con blog y podcast construido sobre isnomCMS, un CMS propio en PHP y MySQL con roles, passkeys, 2FA, RSS para podcasts y respaldos.
+
+## Más información
+
+- [Detalle completo de servicios y preguntas frecuentes](https://isnom.org/llms-full.txt)
+- [Inicio](https://isnom.org/)

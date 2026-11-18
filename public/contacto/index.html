@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto · ISNOM</title>
+<meta name="description" content="Cuéntanos tu proyecto. Escríbenos por el formulario, por correo o por WhatsApp y te respondemos con una propuesta de siguiente paso. ISNOM, Ciudad de México.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<link rel="canonical" href="https://isnom.org/contacto/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="ISNOM">
+<meta property="og:url" content="https://new.isnom.dev/contacto/">
+<meta property="og:title" content="Contacto · ISNOM">
+<meta property="og:description" content="Cuéntanos tu proyecto y te respondemos con una propuesta de siguiente paso.">
+<meta property="og:image" content="https://new.isnom.dev/img/og/contacto.jpg?v=24a7a8b740">
+<meta property="og:image:secure_url" content="https://new.isnom.dev/img/og/contacto.jpg?v=24a7a8b740">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="¿Tienes una idea que aún no tiene forma? Contacto · ISNOM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contacto · ISNOM">
+<meta name="twitter:description" content="Cuéntanos tu proyecto y te respondemos con una propuesta de siguiente paso.">
+<meta name="twitter:image" content="https://new.isnom.dev/img/og/contacto.jpg?v=24a7a8b740">
+<meta name="twitter:image:alt" content="¿Tienes una idea que aún no tiene forma? Contacto · ISNOM">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1"><meta name="theme-color" content="#6b7339">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Karla:wght@400;700&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=2026111622155620261118000821">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contacto · ISNOM","url":"https://isnom.org/contacto/","about":{"@id":"https://isnom.org/#organizacion","@type":"Organization","name":"ISNOM","address":{"@type":"PostalAddress","addressLocality":"Ciudad de México","addressCountry":"MX"}}}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrap">
+<header class="site-header">
+  <a href="/" aria-label="ISNOM, ir al inicio"><img src="/img/isnom.svg" alt="ISNOM" width="200" height="30"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav id="menu" aria-label="Principal">
+    <ul>
+      <li><a class="label" href="/#servicios" aria-current="true">Servicios</a></li>
+      <li><a class="label" href="/#proyectos">Proyectos</a></li>
+      <li><a class="label" href="/#productos">Productos</a></li>
+      <li><a class="label" href="/contacto/">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido">
+<nav class="crumbs label" aria-label="Ruta">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    <li><span aria-current="page">Contacto</span></li>
+  </ol>
+</nav>
+
+<section class="svc-hero grid">
+  <div class="svc-hero-title">
+    <span class="label">Contacto</span>
+    <h1 class="display">Cuéntanos tu proyecto.</h1>
+  </div>
+  <div class="svc-hero-side">
+    <p class="lead">Una idea, un problema por resolver o algo que todavía no tiene nombre. Escríbenos y te respondemos con una propuesta de siguiente paso.</p>
+  </div>
+</section>
+
+<section class="section contacto grid" aria-label="Formulario y datos de contacto">
+  <div class="contacto-form">
+    <form id="form-contacto" action="/api/contacto" method="post" novalidate>
+      <div class="campo-doble">
+        <label class="campo"><span class="label">Nombre</span><input name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></label>
+        <label class="campo"><span class="label">Correo</span><input name="correo" type="email" autocomplete="email" required maxlength="200"></label>
+      </div>
+      <div class="campo-doble">
+        <label class="campo"><span class="label">Empresa u organización <span class="grey">(opcional)</span></span><input name="empresa" type="text" autocomplete="organization" maxlength="160"></label>
+        <label class="campo"><span class="label">¿En qué te ayudamos?</span>
+          <select name="servicio">
+            <option value="">Elige una opción</option>
+            <optgroup label="Tecnología"><option>Sitios y plataformas web</option><option>Software a la medida</option><option>Automatización con IA</option><option>Eventos digitales</option></optgroup>
+            <optgroup label="Creativo y producción"><option>Brand Studio</option><option>Foto y video</option><option>Visuales y 3D</option><option>Producción musical</option><option>Audio e iluminación</option></optgroup>
+            <optgroup label="Soporte y equipo"><option>Infraestructura y soporte</option><option>Tech Supply</option></optgroup>
+            <option>Otro / todavía no lo sé</option>
+          </select>
+        </label>
+      </div>
+      <label class="campo"><span class="label">Mensaje</span><textarea name="mensaje" rows="7" required minlength="10" maxlength="5000" placeholder="Cuéntanos qué quieres construir, para cuándo y cualquier detalle que nos ayude."></textarea></label>
+      <div class="trampa" aria-hidden="true"><label>No llenes este campo <input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-pie">
+        <button class="btn btn-fill" type="submit">Enviar mensaje</button>
+        <p class="tag grey">Solo usamos tus datos para responderte.</p>
+      </div>
+    </form>
+    <p id="form-estado" class="form-estado" role="status" aria-live="polite"></p>
+    <noscript><p class="form-estado error">Para enviar el formulario activa JavaScript, o escríbenos a hola [arroba] isnom.org.</p></noscript>
+  </div>
+  <aside class="contacto-datos" aria-label="Datos de contacto">
+    <div><span class="label">Correo</span><a class="h3s js-mail" data-u="hola" data-d="isnom.org" href="#">hola [arroba] isnom.org</a><a class="js-mail" data-u="jefte" data-d="isnom.org" href="#">jefte [arroba] isnom.org</a></div>
+    <div><span class="label">Teléfono y WhatsApp</span><a class="h3s js-tel" data-n="575555816525" href="#">+52 56 [número protegido]</a><a class="js-wa" data-n="575555816525" href="#">Escríbenos por WhatsApp →</a></div>
+    <div><span class="label">Estudio</span><span>And. 28 del Temoluco, Ciudad de México</span></div>
+    <div><span class="label">Redes</span><a href="https://www.instagram.com/isnommedia/" target="_blank" rel="noopener">Instagram · @isnommedia</a></div>
+  </aside>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-top grid">
+    <div class="footer-brand">
+      <img src="/img/isnom.svg" alt="ISNOM" width="220" height="33" loading="lazy">
+      <p class="footer-typed"><span class="sr-only">Laboratorio creativo de ideas, sueños, proyectos, sonidos, historias, visiones, experimentos, ecos, armonías, memorias, voces, conceptos, productos y plataformas</span><span aria-hidden="true">Laboratorio creativo de <span class="typed" data-words="ideas, sueños, proyectos, sonidos, historias, visiones, experimentos, ecos, armonías, memorias, voces, conceptos, productos, plataformas">ideas</span><span class="cursor"></span></span></p>
+      <p class="footer-tagline">Sueña, crea, inspira.</p>
+    </div>
+    <nav class="footer-col" aria-label="Tecnología">
+      <span class="label">Tecnología</span>
+      <a href="/servicios/sitios-y-plataformas-web/">Sitios y plataformas web</a>
+      <a href="/servicios/software-a-la-medida/">Software a la medida</a>
+      <a href="/servicios/automatizacion-con-ia/">Automatización con IA</a>
+      <a href="/servicios/eventos-digitales/">Eventos digitales</a>
+    </nav>
+    <nav class="footer-col" aria-label="Creativo y producción">
+      <span class="label">Creativo</span>
+      <a href="/servicios/brand-studio/">Brand Studio</a>
+      <a href="/servicios/foto-y-video/">Foto y video</a>
+      <a href="/servicios/visuales-y-3d/">Visuales y 3D</a>
+      <a href="/servicios/produccion-musical/">Producción musical</a>
+      <a href="/servicios/audio-e-iluminacion/">Audio e iluminación</a>
+    </nav>
+    <nav class="footer-col" aria-label="Soporte y equipo">
+      <span class="label">Soporte y equipo</span>
+      <a href="/servicios/infraestructura-y-soporte/">Infraestructura y soporte</a>
+      <a href="/tech-supply/">Tech Supply</a>
+      <span class="label footer-sub">ISNOM</span>
+      <a href="/#proyectos">Proyectos</a>
+      <a href="/#productos">Productos</a>
+      <a href="/contacto/">Contacto</a>
+    </nav>
+    <form class="newsletter" id="boletin" method="post" action="https://cvltmag.net/newsletter/api/suscribir" target="_blank">
+      <span class="label">Boletín</span>
+      <a class="itl-marca" href="https://cvltmag.net/newsletter" target="_blank" rel="noopener" aria-label="in the loop, el boletín diario de cvltmag">in the loop<i>.</i></a>
+      <p class="itl-texto">Tecnología, cine, cómics y todo lo que hace clic. Todos los días a las 8 PM.</p>
+      <input type="hidden" name="source" value="isnom">
+      <label class="sr-only" for="itl-nombre">Nombre</label>
+      <div class="newsletter-row"><input id="itl-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="given-name" maxlength="80" required></div>
+      <label class="sr-only" for="itl-correo">Correo</label>
+      <div class="newsletter-row">
+        <input id="itl-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" inputmode="email" required>
+        <button type="submit">Suscribirme</button>
+      </div>
+      <div class="itl-turnstile" hidden></div>
+      <p class="itl-nota">Una publicación de <a href="https://cvltmag.net/newsletter" target="_blank" rel="noopener">cvltmag</a>. Te mandamos un correo para confirmar.</p>
+      <script>
+      (function () {
+        var f = document.getElementById('boletin'), caja = f.querySelector('.itl-turnstile'), cargado = false, token = '';
+        function landing() { window.open('https://cvltmag.net/newsletter?utm_source=isnom#registro', '_blank', 'noopener'); }
+        function cargar() {
+          if (cargado) return; cargado = true;
+          window.itlListo = function () {
+            try {
+              caja.hidden = false;
+              turnstile.render(caja, { sitekey: '0x4AAAAAAGBTEFr_e2RVWBxW', size: 'flexible', appearance: 'interaction-only',
+                callback: function (t) { token = t; }, 'error-callback': function () { caja.hidden = true; token = 'error'; } });
+            } catch (e) { token = 'error'; }
+          };
+          var s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=itlListo&render=explicit';
+          s.async = true; s.onerror = function () { token = 'error'; };
+          document.head.appendChild(s);
+        }
+        f.addEventListener('focusin', cargar);
+        f.addEventListener('submit', function (e) {
+          cargar();
+          if (token === 'error') { e.preventDefault(); landing(); return; }
+          if (!token) { e.preventDefault(); f.querySelector('button').textContent = 'Verificando…'; setTimeout(function () { f.querySelector('button').textContent = 'Suscribirme'; if (token && token !== 'error') f.requestSubmit(); else landing(); }, 2500); return; }
+          setTimeout(function () { f.reset(); token = ''; try { turnstile.reset(caja); } catch (x) {} f.querySelector('.itl-nota').textContent = 'Listo: revisa tu correo para confirmar la suscripción.'; }, 300);
+        });
+      })();
+      </script>
+    </form>
+  </div>
+  <div class="footer-bottom label">
+    <span>© 2026 Grupo ISNOM</span>
+    <a class="verse" href="https://www.biblegateway.com/passage/?search=Salmos+33%3A3&amp;version=NTV" target="_blank" rel="noopener">Entónenle un cántico nuevo de alabanza; toquen el arpa con destreza y canten con alegría. <span style="white-space:nowrap">Salmo 33:3 NTV</span></a>
+    <span>Haz ruido</span>
+  </div>
+  <nav class="footer-legal label" aria-label="Legal">
+    <a href="/privacy/">Privacidad</a>
+    <a href="/terms/">Términos de servicio</a>
+    <a href="/tyc/">Términos de venta</a>
+  </nav>
+</footer>
+</div>
+<script>
+(function () {
+  var t = document.querySelector('.menu-toggle'), m = document.getElementById('menu');
+  t.addEventListener('click', function () { var o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+})();
+</script>
+<script src="/js/typed.js?v=202611160207" defer></script>
+<script src="/js/contacto.js?v=20261116221556" defer></script>
+</body>
+</html>

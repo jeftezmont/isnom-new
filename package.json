@@ -1,0 +1,19 @@
+{
+	"name": "isnom-new",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "cf dev",
+		"build": "node scripts/servicios.mjs && cf build",
+		"deploy": "node scripts/servicios.mjs && cf deploy --zone isnom.dev",
+		"typecheck": "cf workers types && tsc",
+		"pages": "node scripts/servicios.mjs",
+		"og": "node scripts/servicios.mjs && node scripts/og.mjs && node scripts/servicios.mjs"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "beta",
+		"cf": "^1.0.0-beta.13",
+		"typescript": "^7.0.2",
+		"vite": "^8.3.0"
+	}
+}

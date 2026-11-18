@@ -1,0 +1,101 @@
+[
+	{
+		"archivo": "inicio",
+		"etiqueta": "Laboratorio creativo",
+		"titulo": "Le damos forma a lo que todavía no existe",
+		"lead": "Sueña, crea, inspira."
+	},
+	{
+		"archivo": "sitios-y-plataformas-web",
+		"etiqueta": "01 / Sitios y plataformas web",
+		"titulo": "Sitios rápidos y fáciles de administrar",
+		"lead": "Páginas corporativas, sitios con gestor de contenidos y tiendas en línea pensadas para crecer contigo."
+	},
+	{
+		"archivo": "software-a-la-medida",
+		"etiqueta": "02 / Software a la medida",
+		"titulo": "Sistemas y productos digitales hechos para ti",
+		"lead": "ERP, CRM y productos SaaS construidos alrededor de cómo trabajas, de la idea a producción."
+	},
+	{
+		"archivo": "automatizacion-con-ia",
+		"etiqueta": "03 / Automatización con IA",
+		"titulo": "Menos trabajo repetitivo para tu equipo",
+		"lead": "Agentes, flujos automatizados y asistentes internos conectados a tus herramientas y a tu información."
+	},
+	{
+		"archivo": "eventos-digitales",
+		"etiqueta": "04 / Eventos digitales",
+		"titulo": "Eventos que también suceden en línea",
+		"lead": "Micrositios, registro de asistentes y transmisión en vivo para que tu evento funcione antes, durante y después del día."
+	},
+	{
+		"archivo": "brand-studio",
+		"etiqueta": "05 / Brand Studio",
+		"titulo": "Marcas con carácter",
+		"lead": "Damos forma a lo que te hace único y lo compartimos con el mundo.",
+		"imagen": "/img/brand-studio.webp"
+	},
+	{
+		"archivo": "foto-y-video",
+		"etiqueta": "06 / Foto y video",
+		"titulo": "Imágenes que cuentan tu historia",
+		"lead": "Fotografía y video para marcas, artistas, iglesias y eventos, de la idea a la edición final."
+	},
+	{
+		"archivo": "visuales-y-3d",
+		"etiqueta": "07 / Visuales y 3D",
+		"titulo": "Visuales que hacen que tu música se vea",
+		"lead": "Visuales y animación 3D para artistas, músicos, iglesias, eventos y marcas."
+	},
+	{
+		"archivo": "produccion-musical",
+		"etiqueta": "08 / Producción musical",
+		"titulo": "De la idea al tema terminado",
+		"lead": "Producción, grabación, mezcla y masterización para artistas, iglesias y marcas."
+	},
+	{
+		"archivo": "audio-e-iluminacion",
+		"etiqueta": "09 / Audio e iluminación",
+		"titulo": "Que se escuche claro y se vea increíble",
+		"lead": "Diseño, instalación y operación de audio e iluminación para eventos, conciertos e iglesias."
+	},
+	{
+		"archivo": "infraestructura-y-soporte",
+		"etiqueta": "Infraestructura y soporte",
+		"titulo": "Lo que mantiene todo funcionando",
+		"lead": "Soporte técnico, redes y servidores para que tus sistemas funcionen todos los días.",
+		"imagen": "/img/infraestructura.webp"
+	},
+	{
+		"archivo": "tech-supply",
+		"etiqueta": "Tech Supply",
+		"titulo": "Hardware y equipamiento con criterio",
+		"lead": "Seleccionamos y distribuimos componentes tecnológicos confiables para construir, mantener y escalar tus sistemas.",
+		"imagen": "/img/tech-supply.webp"
+	},
+	{
+		"archivo": "contacto",
+		"etiqueta": "Contacto",
+		"titulo": "¿Tienes una idea que aún no tiene forma?",
+		"lead": "Cuéntanos tu proyecto y te respondemos con una propuesta de siguiente paso."
+	},
+	{
+		"archivo": "privacy",
+		"etiqueta": "Legal · Privacidad",
+		"titulo": "Tu información, cuidada.",
+		"lead": "Política de Privacidad"
+	},
+	{
+		"archivo": "terms",
+		"etiqueta": "Legal · Términos de servicio",
+		"titulo": "Reglas claras para usar nuestros servicios.",
+		"lead": "Términos de Servicio"
+	},
+	{
+		"archivo": "tyc",
+		"etiqueta": "Legal · Términos de venta",
+		"titulo": "Comprar con nosotros, sin letras chiquitas.",
+		"lead": "Términos y Condiciones Generales de Venta"
+	}
+]
