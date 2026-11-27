@@ -623,6 +623,3 @@ a.conste-item:hover,a.conste-item:focus-visible{background:var(--olive-claro);te
 .idioma a[aria-current]{color:var(--ink)}
 .idioma a:hover,.idioma a:focus-visible{color:var(--ink)}
 @media (max-width:720px){.site-header nav.idioma{display:flex;position:static;padding:0;border:0;background:none;order:2;margin-left:auto}.menu-toggle{order:3}}
-/* Frase más larga en la banda (inglés: «Be yourself») */
-.haz-ruido.largo{font-size:clamp(32px,6.6vw,104px)}
-@media (max-width:720px){.haz-ruido.largo{font-size:clamp(18px,6.2vw,40px)}}

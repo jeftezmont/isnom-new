@@ -778,7 +778,7 @@ ${todos.filter((s) => s.grupo === g.id).map((s) => `      <a href="${urlDe(s)}">
   <div class="footer-bottom label">
     <span>© 2026 Grupo ISNOM</span>
     ${tr(`<a class="verse" href="https://www.biblegateway.com/passage/?search=Salmos+33%3A3&amp;version=NTV" target="_blank" rel="noopener">Salmo 33:3 NTV</a>`, `<a class="verse" href="https://www.biblegateway.com/passage/?search=Psalm+33%3A3&amp;version=NLT" target="_blank" rel="noopener">Psalm 33:3 NLT</a>`)}
-    <span>${tr("Haz ruido", "Be yourself")}</span>
+    <span>${tr("Haz ruido", "Make noise")}</span>
   </div>
   <nav class="footer-legal label" aria-label="Legal">
 ${legales.map((d) => `    <a href="${P(`/${d.slug}/`)}">${esc(d.corto)}</a>`).join("\n")}
@@ -1557,7 +1557,7 @@ ${ld({
 			url: abs("/"),
 			logo: abs(MARCA.logo),
 			image: abs("/img/og/inicio.jpg"),
-			slogan: tr(MARCA.eslogan, "Be yourself"),
+			slogan: tr(MARCA.eslogan, "Make noise"),
 			description: descripcionMarca(),
 			address: { "@type": "PostalAddress", addressCountry: MARCA.pais },
 			areaServed: { "@type": "Country", name: tr("México", "Mexico") },

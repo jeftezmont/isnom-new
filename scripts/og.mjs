@@ -38,7 +38,7 @@ p{font-family:Karla,sans-serif;font-size:25px;line-height:1.3;letter-spacing:-.8
 <div class="txt">
   <div class="top"><img src="${pub("img/isnom.svg")}" alt=""><span class="label">${esc(p.etiqueta)}</span></div>
   <div class="mid"><h1>${esc(p.titulo)}</h1><p>${esc(p.lead)}</p></div>
-  <div class="bottom"><span class="label">isnom.org</span><span class="ruido">${p.lang === "en" ? "BE YOURSELF" : "HAZ RUIDO"}</span></div>
+  <div class="bottom"><span class="label">isnom.org</span><span class="ruido">${p.lang === "en" ? "MAKE NOISE" : "HAZ RUIDO"}</span></div>
 </div>
 ${p.imagen ? `<img class="foto" src="${pub(p.imagen.replace(/^\//, ""))}" alt="">` : ""}
 </div></body></html>`;
