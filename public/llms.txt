@@ -37,3 +37,4 @@ Grupo ISNOM es un estudio en México que reúne en un solo equipo tecnología, d
 
 - [Detalle completo de servicios y preguntas frecuentes](https://isnom.org/llms-full.txt)
 - [Inicio](https://isnom.org/)
+- [English version](https://isnom.org/en/)

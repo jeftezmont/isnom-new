@@ -3,15 +3,15 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { contenido } from "./contenido.mjs";
-import { legales } from "./legales.mjs";
+import { contenido as contenidoEs } from "./contenido.mjs"; import * as enContenido from "./en/contenido.mjs"; import * as enServicios from "./en/servicios.mjs"; import * as enCasos from "./en/casos.mjs"; import * as enLegales from "./en/legales.mjs";
+import { legales as legalesEs } from "./legales.mjs"; let contenido = contenidoEs, legales = legalesEs;
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { MARCA, ORIGEN, OCULTO, SITIO } from "./sitio.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-const servicios = [
+let servicios = [
 	{
 		slug: "sitios-y-plataformas-web",
 		grupo: "tec",
@@ -276,7 +276,7 @@ const servicios = [
 ];
 
 // Tech Supply: línea de suministro, con su propia página en /tech-supply/
-const techSupply = {
+let techSupply = {
 	slug: "tech-supply",
 	grupo: "sop",
 	num: "+",
@@ -296,7 +296,7 @@ const techSupply = {
 	cruce: ["¿También necesitas soporte?", "Instalación, mantenimiento, redes y servidores para que todo funcione.", "/servicios/infraestructura-y-soporte/", "Ir a Infraestructura y soporte"],
 };
 // Casos (micrositios en /proyectos/<slug>/)
-const casos = [
+let casos = [
 	{
 		slug: "mirsa-autopartes",
 		nombre: "MIRSA Autopartes",
@@ -574,14 +574,14 @@ const casos = [
 		og: ["/img/casos/jeftezmont/og.jpg", "jefté montenegro"],
 	}
 ];
-const urlCaso = (c) => `/proyectos/${c.slug}/`;
-const urlDe = (s) => s.url ?? `/servicios/${s.slug}/`;
-const grupos = [
+const urlCaso = (c) => P(`/proyectos/${c.slug}/`);
+const urlDeEs = (s) => s.url ?? `/servicios/${s.slug}/`; const urlDe = (s) => P(urlDeEs(s));
+let grupos = [
 	{ id: "tec", nombre: "Tecnología", corto: "Tecnología" },
 	{ id: "cre", nombre: "Creativo y producción", corto: "Creativo" },
 	{ id: "sop", nombre: "Soporte y equipo", corto: "Soporte y equipo" },
 ];
-const todos = [...servicios, techSupply];
+let todos = [...servicios, techSupply];
 
 // Lista de servicios de la portada, agrupada
 // Portada: servicios en lista de dos columnas (Tecnología | Creativo) y Soporte y equipo abajo.
@@ -600,7 +600,7 @@ ${todos.filter((s) => s.grupo === g.id).map(filaPortada).join("\n")}
   </div>`).join("\n")}
 </div>`;
 
-const productos = [
+let productos = [
 	"Discos duros HDD y SSD", "Unidades NVMe y almacenamiento externo", "Memorias RAM (DDR4 / DDR5)",
 	"Tarjetas lógicas / placas base", "Procesadores (CPU)", "Tarjetas gráficas (GPU)",
 	"Fuentes de poder certificadas", "Gabinetes y sistemas de ventilación", "Tarjetas de red y conectividad",
@@ -630,9 +630,12 @@ const ogImg = (ruta) => {
 	return `${ORIGEN}${ruta}?v=${v}`;
 };
 const metaOG = ({ tipo = "website", url, titulo, desc, img, alt }) => {
-	const imagen = ogImg(img);
+	// En inglés usa su propia miniatura si existe (public/img/og/en/...); si no, la de español
+	const imgEn = LANG === "en" && img.startsWith("/img/og/") ? img.replace("/img/og/", "/img/og/en/") : null;
+	const imagen = ogImg(imgEn && existsSync(join(root, "public", imgEn)) ? imgEn : img);
 	return `<meta property="og:type" content="${tipo}">
-<meta property="og:locale" content="es_MX">
+<meta property="og:locale" content="${tr("es_MX", "en_US")}">
+<meta property="og:locale:alternate" content="${tr("en_US", "es_MX")}">
 <meta property="og:site_name" content="ISNOM">
 <meta property="og:url" content="${ORIGEN + url}">
 <meta property="og:title" content="${esc(titulo)}">
@@ -656,50 +659,93 @@ const ORG_ID = SITIO + "/#organizacion";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const header = (actual) => `<a class="skip" href="#contenido">Saltar al contenido</a>
+// ── Idiomas ──────────────────────────────────────────────────────────────────
+// El español vive en la raíz; el inglés en /en/ con rutas propias. Las plantillas escriben siempre
+// la ruta en español y P() la convierte cuando se genera la versión en inglés.
+let LANG = "es";
+const tr = (es, en) => (LANG === "en" ? en : es);
+const SLUG_EN = {
+	"sitios-y-plataformas-web": "websites-and-platforms",
+	"software-a-la-medida": "custom-software",
+	"automatizacion-con-ia": "ai-automation",
+	"eventos-digitales": "digital-events",
+	"brand-studio": "brand-studio",
+	"foto-y-video": "photo-and-video",
+	"visuales-y-3d": "visuals-and-3d",
+	"produccion-musical": "music-production",
+	"audio-e-iluminacion": "sound-and-lighting",
+	"infraestructura-y-soporte": "infrastructure-and-support",
+};
+const LEGAL_EN = { privacy: "privacy", terms: "terms", tyc: "sales-terms" };
+const ANCLA_EN = { servicios: "services", proyectos: "projects", productos: "products", contacto: "contact", inicio: "home" };
+// Ruta en español → ruta en inglés
+const aEn = (p) => {
+	const [ruta, ancla] = p.split("#");
+	let r, m;
+	if (ruta === "/") r = "/en/";
+	else if ((m = ruta.match(/^\/servicios\/([^/]+)\/$/)) && SLUG_EN[m[1]]) r = `/en/services/${SLUG_EN[m[1]]}/`;
+	else if ((m = ruta.match(/^\/proyectos\/([^/]+)\/$/))) r = `/en/projects/${m[1]}/`;
+	else if (ruta === "/contacto/") r = "/en/contact/";
+	else if (ruta === "/tech-supply/") r = "/en/tech-supply/";
+	else if ((m = ruta.match(/^\/([a-z]+)\/$/)) && LEGAL_EN[m[1]]) r = `/en/${LEGAL_EN[m[1]]}/`;
+	else throw new Error("Ruta sin versión en inglés: " + p);
+	return ancla ? `${r}#${ANCLA_EN[ancla] ?? ancla}` : r;
+};
+const P = (p) => (LANG === "en" ? aEn(p) : p);
+// canonical + versiones alternas para buscadores
+const alternos = (rutaEs) => `<link rel="canonical" href="${abs(P(rutaEs))}">
+<link rel="alternate" hreflang="es-MX" href="${abs(rutaEs)}">
+<link rel="alternate" hreflang="en" href="${abs(aEn(rutaEs))}">
+<link rel="alternate" hreflang="x-default" href="${abs(rutaEs)}">`;
+const contactoDirecto = () => `<p class="label contacto-directo"><a class="js-mail" data-u="hola" data-d="isnom.org" href="${P("/contacto/")}">hola [${tr("arroba", "at")}] isnom.org</a> · <a class="js-wa" data-n="722782456525" href="${P("/contacto/")}">WhatsApp</a></p>`;
+// Selector de idioma: discreto, en el encabezado
+const selector = (rutaEs) => `<nav class="idioma" aria-label="${tr("Idioma", "Language")}"><a href="${rutaEs}" lang="es" hreflang="es"${LANG === "es" ? ' aria-current="true"' : ""}>ES</a><a href="${aEn(rutaEs)}" lang="en" hreflang="en"${LANG === "en" ? ' aria-current="true"' : ""}>EN</a></nav>`;
+
+const header = (actual, rutaEs) => `<a class="skip" href="#contenido">${tr("Saltar al contenido", "Skip to content")}</a>
 <div class="wrap">
 <header class="site-header">
-  <a href="/" aria-label="ISNOM, ir al inicio"><img src="/img/isnom.svg" alt="ISNOM" width="200" height="30"></a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-  <nav id="menu" aria-label="Principal">
+  <a href="${P("/")}" aria-label="${tr("ISNOM, ir al inicio", "ISNOM, go to home")}"><img src="/img/isnom.svg" alt="ISNOM" width="200" height="30"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">${tr("Menú", "Menu")}</button>
+  <nav id="menu" aria-label="${tr("Principal", "Main")}">
     <ul>
-      <li><a class="label" href="/#servicios"${actual ? ' aria-current="true"' : ""}>Servicios</a></li>
-      <li><a class="label" href="/#proyectos">Proyectos</a></li>
-      <li><a class="label" href="/#productos">Productos</a></li>
-      <li><a class="label" href="/contacto/">Contacto</a></li>
+      <li><a class="label" href="${P("/#servicios")}"${actual ? ' aria-current="true"' : ""}>${tr("Servicios", "Services")}</a></li>
+      <li><a class="label" href="${P("/#proyectos")}">${tr("Proyectos", "Projects")}</a></li>
+      <li><a class="label" href="${P("/#productos")}">${tr("Productos", "Products")}</a></li>
+      <li><a class="label" href="${P("/contacto/")}">${tr("Contacto", "Contact")}</a></li>
     </ul>
   </nav>
+  ${selector(rutaEs)}
 </header>`;
 
 const footerHtml = () => `<footer class="site-footer">
   <div class="footer-top grid">
     <div class="footer-brand">
       <img src="/img/isnom.svg" alt="ISNOM" width="220" height="33" loading="lazy">
-      <p class="footer-typed"><span class="sr-only">Laboratorio creativo de ideas, sueños, proyectos, sonidos, historias, visiones, experimentos, ecos, armonías, memorias, voces, conceptos, productos y plataformas</span><span aria-hidden="true">Laboratorio creativo de <span class="typed" data-words="ideas, sueños, proyectos, sonidos, historias, visiones, experimentos, ecos, armonías, memorias, voces, conceptos, productos, plataformas">ideas</span><span class="cursor"></span></span></p>
-      <p class="footer-tagline">Sueña, crea, inspira.</p>
+      <p class="footer-typed">${tr(`<span class="sr-only">Laboratorio creativo de ideas, sueños, proyectos, sonidos, historias, visiones, experimentos, ecos, armonías, memorias, voces, conceptos, productos y plataformas</span><span aria-hidden="true">Laboratorio creativo de <span class="typed" data-words="ideas, sueños, proyectos, sonidos, historias, visiones, experimentos, ecos, armonías, memorias, voces, conceptos, productos, plataformas">ideas</span><span class="cursor"></span></span>`, `<span class="sr-only">A creative lab for ideas, dreams, projects, sounds, stories, visions, experiments, echoes, harmonies, memories, voices, concepts, products and platforms</span><span aria-hidden="true">A creative lab for <span class="typed" data-words="ideas, dreams, projects, sounds, stories, visions, experiments, echoes, harmonies, memories, voices, concepts, products, platforms">ideas</span><span class="cursor"></span></span>`)}</p>
+      <p class="footer-tagline">${tr("Sueña, crea, inspira.", "Dream, create, inspire.")}</p>
     </div>
 ${grupos.map((g) => `    <nav class="footer-col" aria-label="${esc(g.nombre)}">
       <span class="label">${esc(g.corto)}</span>
 ${todos.filter((s) => s.grupo === g.id).map((s) => `      <a href="${urlDe(s)}">${esc(s.nombre)}</a>`).join("\n")}${g.id === "sop" ? `
       <span class="label footer-sub">ISNOM</span>
-      <a href="/#proyectos">Proyectos</a>
-      <a href="/#productos">Productos</a>
-      <a href="/contacto/">Contacto</a>` : ""}
+      <a href="${P("/#proyectos")}">${tr("Proyectos", "Projects")}</a>
+      <a href="${P("/#productos")}">${tr("Productos", "Products")}</a>
+      <a href="${P("/contacto/")}">${tr("Contacto", "Contact")}</a>` : ""}
     </nav>`).join("\n")}
     <form class="newsletter" id="boletin" method="post" action="https://cvltmag.net/newsletter/api/suscribir" target="_blank">
-      <span class="label">Boletín</span>
-      <a class="itl-marca" href="https://cvltmag.net/newsletter" target="_blank" rel="noopener" aria-label="in the loop, el boletín diario de cvltmag">in the loop<i>.</i></a>
-      <p class="itl-texto">Tecnología, cine, cómics y todo lo que hace clic. Todos los días a las 8 PM.</p>
+      <span class="label">${tr("Boletín", "Newsletter")}</span>
+      <a class="itl-marca" href="https://cvltmag.net/newsletter" target="_blank" rel="noopener" aria-label="${tr("in the loop, el boletín diario de cvltmag", "in the loop, the daily newsletter from cvltmag")}">in the loop<i>.</i></a>
+      <p class="itl-texto">${tr("Tecnología, cine, cómics y todo lo que hace clic. Todos los días a las 8 PM.", "Tech, film, comics and everything that clicks. Every day at 8 PM, in Spanish.")}</p>
       <input type="hidden" name="source" value="isnom">
-      <label class="sr-only" for="itl-nombre">Nombre</label>
-      <div class="newsletter-row"><input id="itl-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="given-name" maxlength="80" required></div>
-      <label class="sr-only" for="itl-correo">Correo</label>
+      <label class="sr-only" for="itl-nombre">${tr("Nombre", "Name")}</label>
+      <div class="newsletter-row"><input id="itl-nombre" name="nombre" type="text" placeholder="${tr("Tu nombre", "Your name")}" autocomplete="given-name" maxlength="80" required></div>
+      <label class="sr-only" for="itl-correo">${tr("Correo", "Email")}</label>
       <div class="newsletter-row">
-        <input id="itl-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" inputmode="email" required>
-        <button type="submit">Suscribirme</button>
+        <input id="itl-correo" name="correo" type="email" placeholder="${tr("tu@correo.com", "you@email.com")}" autocomplete="email" inputmode="email" required>
+        <button type="submit">${tr("Suscribirme", "Subscribe")}</button>
       </div>
       <div class="itl-turnstile" hidden></div>
-      <p class="itl-nota">Una publicación de <a href="https://cvltmag.net/newsletter" target="_blank" rel="noopener">cvltmag</a>. Te mandamos un correo para confirmar.</p>
+      <p class="itl-nota">${tr("Una publicación de", "A")} <a href="https://cvltmag.net/newsletter" target="_blank" rel="noopener">cvltmag</a>${tr(". Te mandamos un correo para confirmar.", " publication. We’ll email you to confirm.")}</p>
       <script>
       (function () {
         var f = document.getElementById('boletin'), caja = f.querySelector('.itl-turnstile'), cargado = false, token = '';
@@ -722,8 +768,8 @@ ${todos.filter((s) => s.grupo === g.id).map((s) => `      <a href="${urlDe(s)}">
         f.addEventListener('submit', function (e) {
           cargar();
           if (token === 'error') { e.preventDefault(); landing(); return; }
-          if (!token) { e.preventDefault(); f.querySelector('button').textContent = 'Verificando…'; setTimeout(function () { f.querySelector('button').textContent = 'Suscribirme'; if (token && token !== 'error') f.requestSubmit(); else landing(); }, 2500); return; }
-          setTimeout(function () { f.reset(); token = ''; try { turnstile.reset(caja); } catch (x) {} f.querySelector('.itl-nota').textContent = 'Listo: revisa tu correo para confirmar la suscripción.'; }, 300);
+          if (!token) { e.preventDefault(); f.querySelector('button').textContent = '${tr("Verificando…", "Verifying…")}'; setTimeout(function () { f.querySelector('button').textContent = '${tr("Suscribirme", "Subscribe")}'; if (token && token !== 'error') f.requestSubmit(); else landing(); }, 2500); return; }
+          setTimeout(function () { f.reset(); token = ''; try { turnstile.reset(caja); } catch (x) {} f.querySelector('.itl-nota').textContent = '${tr("Listo: revisa tu correo para confirmar la suscripción.", "Done: check your email to confirm your subscription.")}'; }, 300);
         });
       })();
       </script>
@@ -731,11 +777,11 @@ ${todos.filter((s) => s.grupo === g.id).map((s) => `      <a href="${urlDe(s)}">
   </div>
   <div class="footer-bottom label">
     <span>© 2026 Grupo ISNOM</span>
-    <a class="verse" href="https://www.biblegateway.com/passage/?search=Salmos+33%3A3&amp;version=NTV" target="_blank" rel="noopener">Salmo 33:3 NTV</a>
-    <span>Haz ruido</span>
+    ${tr(`<a class="verse" href="https://www.biblegateway.com/passage/?search=Salmos+33%3A3&amp;version=NTV" target="_blank" rel="noopener">Salmo 33:3 NTV</a>`, `<a class="verse" href="https://www.biblegateway.com/passage/?search=Psalm+33%3A3&amp;version=NLT" target="_blank" rel="noopener">Psalm 33:3 NLT</a>`)}
+    <span>${tr("Haz ruido", "Be yourself")}</span>
   </div>
   <nav class="footer-legal label" aria-label="Legal">
-${legales.map((d) => `    <a href="/${d.slug}/">${esc(d.corto)}</a>`).join("\n")}
+${legales.map((d) => `    <a href="${P(`/${d.slug}/`)}">${esc(d.corto)}</a>`).join("\n")}
   </nav>
 </footer>`;
 
@@ -748,7 +794,7 @@ const footer = () => `${footerHtml()}
 })();
 </script>
 <script src="/js/typed.js?v=202611160207" defer></script>
-<script src="/js/contacto.js?v=20261116221556" defer></script>`;
+<script src="/js/contacto.js?v=20261127000809" defer></script>`;
 
 const diagrama = (d) => {
 	if (d.tipo === "centro") {
@@ -788,7 +834,7 @@ const fraseDe = (p) => {
 const introSection = (c) => `
 <section class="section" style="padding-top:120px" aria-labelledby="resumen-titulo">
   <div class="section-head">
-    <h2 class="h2" id="resumen-titulo">En pocas palabras</h2>
+    <h2 class="h2" id="resumen-titulo">${tr("En pocas palabras", "In a nutshell")}</h2>
   </div>
   <div class="split grid">
     <div class="split-head">
@@ -804,7 +850,7 @@ ${[fraseDe(c.intro[0]).resto, ...c.intro.slice(1)].filter(Boolean).map((p) => ` 
 const faqSection = (c) => `
 <section class="section" aria-labelledby="faq-titulo">
   <div class="section-head">
-    <h2 class="h2" id="faq-titulo">Preguntas frecuentes</h2>
+    <h2 class="h2" id="faq-titulo">${tr("Preguntas frecuentes", "Frequently asked questions")}</h2>
   </div>
   <div class="faq">
 ${c.faq.map(([q, a]) => `    <details>
@@ -831,15 +877,15 @@ const servicioLd = (s) => ld({
 			description: s.descripcion,
 			url: abs(urlDe(s)),
 			provider: { "@id": ORG_ID },
-			areaServed: { "@type": "Country", name: "México" },
-			inLanguage: "es-MX",
+			areaServed: { "@type": "Country", name: tr("México", "Mexico") },
+			inLanguage: tr("es-MX", "en"),
 			...(s.incluye ? { hasOfferCatalog: { "@type": "OfferCatalog", name: s.nombre, itemListElement: s.incluye.map(([n, d]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n, description: d } })) } } : {}),
 		},
 		{
 			"@type": "BreadcrumbList",
 			itemListElement: [
-				{ "@type": "ListItem", position: 1, name: "Inicio", item: abs("/") },
-				...(s === techSupply ? [] : [{ "@type": "ListItem", position: 2, name: "Servicios", item: abs("/#servicios") }]),
+				{ "@type": "ListItem", position: 1, name: tr("Inicio", "Home"), item: abs(P("/")) },
+				...(s === techSupply ? [] : [{ "@type": "ListItem", position: 2, name: tr("Servicios", "Services"), item: abs(P("/#servicios")) }]),
 				{ "@type": "ListItem", position: s === techSupply ? 2 : 3, name: s.nombre, item: abs(urlDe(s)) },
 			],
 		},
@@ -849,47 +895,48 @@ const servicioLd = (s) => ld({
 const supplySections = () => `
 <section class="section" style="padding-top:120px" aria-labelledby="ts-titulo">
   <div class="section-head">
-    <h2 class="h2" id="ts-titulo">Qué ofrecemos</h2>
-    <span class="label">18 categorías</span>
+    <h2 class="h2" id="ts-titulo">${tr("Qué ofrecemos", "What we offer")}</h2>
+    <span class="label">${tr("18 categorías", "18 categories")}</span>
   </div>
   <div class="split grid">
     <div class="split-head">
-      <p class="h3">Más que vender piezas, <span class="grey">soluciones listas para operar y crecer.</span></p>
+      <p class="h3">${tr(`Más que vender piezas, <span class="grey">soluciones listas para operar y crecer.</span>`, `More than selling parts: <span class="grey">solutions ready to run and grow.</span>`)}</p>
     </div>
     <div class="split-body">
-      <p>Seleccionamos y distribuimos componentes tecnológicos con criterio y propósito. Reunimos hardware confiable para construir, mantener y escalar sistemas de forma eficiente, ya sea para equipos personales, entornos empresariales o infraestructuras más exigentes.</p>
-      <p>Proveemos equipos personales, estaciones de trabajo, servidores e infraestructura empresarial, con asesoría técnica especializada para asegurar configuraciones óptimas, compatibles y escalables.</p>
+      ${tr(`<p>Seleccionamos y distribuimos componentes tecnológicos con criterio y propósito. Reunimos hardware confiable para construir, mantener y escalar sistemas de forma eficiente, ya sea para equipos personales, entornos empresariales o infraestructuras más exigentes.</p>
+      <p>Proveemos equipos personales, estaciones de trabajo, servidores e infraestructura empresarial, con asesoría técnica especializada para asegurar configuraciones óptimas, compatibles y escalables.</p>`, `<p>We select and supply technology components with judgment and purpose. We bring together reliable hardware to build, maintain and scale systems efficiently, whether for personal computers, business environments or more demanding infrastructure.</p>
+      <p>We supply personal computers, workstations, servers and enterprise infrastructure, with expert technical advice to make sure every configuration is optimal, compatible and scalable.</p>`)}
     </div>
   </div>
-  <ul class="products" aria-label="Productos de Tech Supply">
+  <ul class="products" aria-label="${tr("Productos de Tech Supply", "Tech Supply products")}">
 ${productos.map((p) => `    <li>${esc(p)}</li>`).join("\n")}
   </ul>
 </section>
 
 <section class="section" aria-labelledby="marcas-titulo">
   <div class="section-head">
-    <h2 class="h2" id="marcas-titulo">Marcas con las que trabajamos</h2>
+    <h2 class="h2" id="marcas-titulo">${tr("Marcas con las que trabajamos", "Brands we work with")}</h2>
   </div>
   <ul class="brands">
 ${marcas.map(([f, n, w, h]) => `    <li><img src="/img/marcas/${f}.svg" alt="${esc(n)}" loading="lazy" width="${w}" height="${h}" style="width:${w}px;height:${h}px"></li>`).join("\n")}
-    <li class="more">Y otras marcas</li>
+    <li class="more">${tr("Y otras marcas", "And other brands")}</li>
   </ul>
-  <p class="brands-note">Garantizamos disponibilidad, integración adecuada y respaldo en cada implementación. Las marcas mencionadas pertenecen a sus respectivos dueños.</p>
+  <p class="brands-note">${tr("Garantizamos disponibilidad, integración adecuada y respaldo en cada implementación. Las marcas mencionadas pertenecen a sus respectivos dueños.", "We guarantee availability, proper integration and backing on every deployment. All brands mentioned belong to their respective owners.")}</p>
 </section>`;
 
 const page = (s) => {
 	const otros = todos.filter((o) => o.slug !== s.slug);
 	const c = contenido[s.slug];
-	const desc = `${s.nombre} en ISNOM: ${s.descripcion}`;
+	const desc = `${s.nombre} ${tr("en", "at")} ISNOM: ${s.descripcion}`;
 	return `<!doctype html>
-<html lang="es">
+<html lang="${LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(s.nombre)} · ISNOM</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${ROBOTS}">
-<link rel="canonical" href="${abs(urlDe(s))}">
+${alternos(urlDeEs(s))}
 ${metaOG({ url: urlDe(s), titulo: `${s.nombre} · ISNOM`, desc: s.lead, img: `/img/og/${s.slug}.jpg`, alt: `${s.nombre} · ${s.titulo} · ISNOM` })}
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1"><meta name="theme-color" content="#6b7339">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -900,13 +947,13 @@ ${c ? faqLd(c) : ""}
 ${servicioLd(s)}
 </head>
 <body>
-${header(true)}
+${header(true, urlDeEs(s))}
 
 <main id="contenido">
-<nav class="crumbs label" aria-label="Ruta">
+<nav class="crumbs label" aria-label="${tr("Ruta", "Breadcrumb")}">
   <ol>
-    <li><a href="/">Inicio</a></li>
-${s === techSupply ? "" : `    <li><a href="/#servicios">Servicios</a></li>\n`}    <li><span aria-current="page">${esc(s.nombre)}</span></li>
+    <li><a href="${P("/")}">${tr("Inicio", "Home")}</a></li>
+${s === techSupply ? "" : `    <li><a href="${P("/#servicios")}">${tr("Servicios", "Services")}</a></li>\n`}    <li><span aria-current="page">${esc(s.nombre)}</span></li>
   </ol>
 </nav>
 
@@ -918,10 +965,10 @@ ${s === techSupply ? "" : `    <li><a href="/#servicios">Servicios</a></li>\n`} 
   <div class="svc-hero-side">
     <p class="lead">${esc(s.lead)}</p>
     <div class="actions">
-      <a class="btn btn-fill" href="/contacto/">${s === techSupply ? "Pedir cotización" : "Cuéntanos tu proyecto"}</a>
+      <a class="btn btn-fill" href="${P("/contacto/")}">${s === techSupply ? tr("Pedir cotización", "Request a quote") : tr("Cuéntanos tu proyecto", "Tell us about your project")}</a>
     </div>
     <p class="tag">${esc(s.tags)}</p>${s === techSupply ? `
-    <a class="tag legal-enlace" href="/tyc/">Términos y condiciones de venta →</a>` : ""}
+    <a class="tag legal-enlace" href="${P("/tyc/")}">${tr("Términos y condiciones de venta", "Terms and conditions of sale")} →</a>` : ""}
   </div>
 </section>
 ${s.imagen ? `
@@ -932,7 +979,7 @@ ${s.imagen ? `
 ${c ? introSection(c) : ""}
 ${s.incluye ? `<section class="section" aria-labelledby="incluye-titulo">
   <div class="section-head">
-    <h2 class="h2" id="incluye-titulo">Qué incluye</h2>
+    <h2 class="h2" id="incluye-titulo">${tr("Qué incluye", "What’s included")}</h2>
   </div>
   <div class="includes" style="padding-top:48px">
 ${s.incluye.map(([t, d], i) => `    <article class="include">
@@ -945,7 +992,7 @@ ${s.incluye.map(([t, d], i) => `    <article class="include">
 ${s === techSupply ? supplySections() : ""}
 ${s.cruce ? `
 <section class="section" aria-label="${esc(s.cruce[0])}">
-  <a class="crosslink" href="${s.cruce[2]}">
+  <a class="crosslink" href="${P(s.cruce[2])}">
     <span class="crosslink-text"><span class="h3">${esc(s.cruce[0])}</span><span class="lead grey">${esc(s.cruce[1])}</span></span>
     <span class="btn btn-line">${esc(s.cruce[3])} →</span>
   </a>
@@ -953,11 +1000,11 @@ ${s.cruce ? `
 
 ${s.para ? `<section class="section" aria-labelledby="para-titulo">
   <div class="section-head">
-    <h2 class="h2" id="para-titulo">Para quién es</h2>
+    <h2 class="h2" id="para-titulo">${tr("Para quién es", "Who it’s for")}</h2>
   </div>
   <div class="split grid">
     <div class="split-head">
-      <p class="lead">Si te identificas con alguno de estos casos, podemos ayudarte.</p>
+      <p class="lead">${tr("Si te identificas con alguno de estos casos, podemos ayudarte.", "If any of these sound like you, we can help.")}</p>
     </div>
     <div class="split-body">
       <ul class="audience">
@@ -970,11 +1017,11 @@ ${s.para.map((p) => `        <li>${esc(p)}</li>`).join("\n")}
 <section class="process" aria-labelledby="proceso-titulo">
   <div class="grid">
     <div class="process-head">
-      <span class="label">Cómo trabajamos</span>
-      <h2 class="h2" id="proceso-titulo">Sueña, crea, inspira.</h2>
+      <span class="label">${tr("Cómo trabajamos", "How we work")}</span>
+      <h2 class="h2" id="proceso-titulo">${tr("Sueña, crea, inspira.", "Dream, create, inspire.")}</h2>
     </div>
-    <p class="process-intro">El mismo proceso de siempre, aplicado a ${esc(s === techSupply ? s.nombre : s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1))}.</p>
-${["Sueña", "Crea", "Inspira"].map((n, i) => `    <div class="step"><span class="num">0${i + 1}</span><h3 class="h3">${n}</h3><p>${esc(s.pasos[i])}</p></div>`).join("\n")}
+    <p class="process-intro">${tr("El mismo proceso de siempre, aplicado a", "Our same process, applied to")} ${esc(s === techSupply || s.slug === "brand-studio" ? s.nombre : s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1))}.</p>
+${(LANG === "en" ? ["Dream", "Create", "Inspire"] : ["Sueña", "Crea", "Inspira"]).map((n, i) => `    <div class="step"><span class="num">0${i + 1}</span><h3 class="h3">${n}</h3><p>${esc(s.pasos[i])}</p></div>`).join("\n")}
   </div>
 </section>
 
@@ -982,7 +1029,7 @@ ${c ? faqSection(c) : ""}
 
 <section class="section" aria-labelledby="otros-titulo">
   <div class="section-head">
-    <h2 class="h2" id="otros-titulo">Otros servicios</h2>
+    <h2 class="h2" id="otros-titulo">${tr("Otros servicios", "Other services")}</h2>
   </div>
   <div class="others">
 ${otros.map((o) => `    <a href="${urlDe(o)}"><span>${esc(o.nombre)}</span><span aria-hidden="true">→</span></a>`).join("\n")}
@@ -992,13 +1039,13 @@ ${otros.map((o) => `    <a href="${urlDe(o)}"><span>${esc(o.nombre)}</span><span
 <section id="contacto" class="cta" aria-labelledby="cta-titulo">
   <div class="grid">
     <div class="cta-head">
-      <span class="label">Contacto</span>
+      <span class="label">${tr("Contacto", "Contact")}</span>
       <h2 class="display" id="cta-titulo">${esc(s.cta)}</h2>
     </div>
     <div class="cta-side">
-      <p class="lead">${s === techSupply ? "Dinos qué equipo necesitas y para qué." : "Cuéntanos qué necesitas."} Te respondemos con una propuesta de siguiente paso.</p>
-      <a class="btn btn-inv" href="/contacto/">${s === techSupply ? "Pedir cotización" : "Cuéntanos tu proyecto"}</a>
-      <p class="label contacto-directo"><a class="js-mail" data-u="hola" data-d="isnom.org" href="/contacto/">hola [arroba] isnom.org</a> · <a class="js-wa" data-n="722782456525" href="/contacto/">WhatsApp</a></p>
+      <p class="lead">${s === techSupply ? tr("Dinos qué equipo necesitas y para qué.", "Tell us what equipment you need and what it’s for.") : tr("Cuéntanos qué necesitas.", "Tell us what you need.")} ${tr("Te respondemos con una propuesta de siguiente paso.", "We’ll get back to you with a proposed next step.")}</p>
+      <a class="btn btn-inv" href="${P("/contacto/")}">${s === techSupply ? tr("Pedir cotización", "Request a quote") : tr("Cuéntanos tu proyecto", "Tell us about your project")}</a>
+      ${contactoDirecto()}
     </div>
   </div>
 </section>
@@ -1010,12 +1057,12 @@ ${footer()}
 `;
 };
 
-for (const s of todos) {
+const escribirServicios = () => { for (const s of todos) {
 	const out = join(root, "public", ...urlDe(s).split("/").filter(Boolean), "index.html");
 	mkdirSync(dirname(out), { recursive: true });
 	writeFileSync(out, page(s).replaceAll("CSSV", (readFileSync(join(root, "index.html"), "utf8").match(/site\.css\?v=(\d+)/) ?? [, "1"])[1]));
 	console.log(urlDe(s));
-}
+} };
 
 const bannerCaso = (k, enlace) => {
 	const b = k.banner;
@@ -1055,7 +1102,7 @@ ${r.aps.map(([tipo, modelo, zona, uso]) => `      <div class="red-rama">${nodo([
 
 const diagramasSection = (k) => `
 <section class="section" aria-labelledby="como-titulo">
-  <div class="section-head"><h2 class="h2" id="como-titulo">Cómo lo hacemos y por qué</h2></div>
+  <div class="section-head"><h2 class="h2" id="como-titulo">${tr("Cómo lo hacemos y por qué", "How we do it, and why")}</h2></div>
 ${k.diagramas.map((d) => `  <div class="caso-diagrama">
     <div class="split grid">
       <div class="split-head"><h3 class="h3">${esc(d.nombre)}</h3></div>
@@ -1069,7 +1116,7 @@ const identidadSection = (k) => {
 	const id = k.identidad;
 	return `
 <section class="section" aria-labelledby="sistema-titulo">
-  <div class="section-head"><h2 class="h2" id="sistema-titulo">El sistema</h2></div>
+  <div class="section-head"><h2 class="h2" id="sistema-titulo">${tr("El sistema", "The system")}</h2></div>
   <div class="id-versiones">
 ${id.versiones.map(([titulo, uso, src, w, h, fondo]) => `    <figure class="id-version">
       <div class="id-lamina" style="background:${fondo}"><img src="${src}" width="${w}" height="${h}" alt="${esc(k.nombre)}: ${esc(titulo.toLowerCase())}" loading="lazy" decoding="async"></div>
@@ -1089,7 +1136,7 @@ ${id.colores.map(([n, hex, uso, tinta]) => `    <div class="id-color" style="bac
   </div>
 </section>
 
-<section class="section" aria-label="Versiones de color">
+<section class="section" aria-label="${tr("Versiones de color", "Color versions")}">
   <div class="id-aplicaciones">
 ${id.aplicaciones.map(([src, fondo, alt, ancho]) => `    <div class="id-aplicacion" style="background:${fondo}"><img src="${src}" alt="${esc(alt)}" loading="lazy" decoding="async" style="width:${ancho}"></div>`).join("\n")}
   </div>
@@ -1097,7 +1144,7 @@ ${id.aplicaciones.map(([src, fondo, alt, ancho]) => `    <div class="id-aplicaci
 
 <section class="section" aria-labelledby="cuidados-titulo">
   <div class="split grid">
-    <div class="split-head"><h2 class="h2" id="cuidados-titulo">Guía de uso</h2></div>
+    <div class="split-head"><h2 class="h2" id="cuidados-titulo">${tr("Guía de uso", "Usage guide")}</h2></div>
     <div class="split-body caso-texto">
       <p class="lead">${esc(id.guia)}</p>
       <ul class="audience">
@@ -1109,15 +1156,15 @@ ${id.cuidados.map((c) => `        <li>${esc(c)}</li>`).join("\n")}
 };
 
 const casoPage = (k) => `<!doctype html>
-<html lang="es">
+<html lang="${LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(k.nombre)} · Caso · ISNOM</title>
+<title>${esc(k.nombre)} · ${tr("Caso", "Case study")} · ISNOM</title>
 <meta name="description" content="${esc(k.descripcion)}">
 <meta name="robots" content="${ROBOTS}">
-<link rel="canonical" href="${abs(urlCaso(k))}">
-${metaOG({ tipo: "article", url: urlCaso(k), titulo: `${k.nombre} · Caso · ISNOM`, desc: k.lead, img: k.og[0], alt: k.og[1] })}
+${alternos(`/proyectos/${k.slug}/`)}
+${metaOG({ tipo: "article", url: urlCaso(k), titulo: `${k.nombre} · ${tr("Caso", "Case study")} · ISNOM`, desc: k.lead, img: k.og[0], alt: k.og[1] })}
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1"><meta name="theme-color" content="#6b7339">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1134,7 +1181,7 @@ ${ld({
 			description: k.descripcion,
 			url: abs(urlCaso(k)),
 			image: abs(k.og[0]),
-			inLanguage: "es-MX",
+			inLanguage: tr("es-MX", "en"),
 			dateCreated: "2026",
 			creator: { "@id": ORG_ID, "@type": "Organization", name: MARCA.nombre },
 			about: { "@type": "Organization", name: k.ficha[0][1], ...(k.sitio ? { url: k.sitio } : {}), logo: abs(k.logo) },
@@ -1143,8 +1190,8 @@ ${ld({
 		{
 			"@type": "BreadcrumbList",
 			itemListElement: [
-				{ "@type": "ListItem", position: 1, name: "Inicio", item: abs("/") },
-				{ "@type": "ListItem", position: 2, name: "Proyectos", item: abs("/#proyectos") },
+				{ "@type": "ListItem", position: 1, name: tr("Inicio", "Home"), item: abs(P("/")) },
+				{ "@type": "ListItem", position: 2, name: tr("Proyectos", "Projects"), item: abs(P("/#proyectos")) },
 				{ "@type": "ListItem", position: 3, name: k.nombre, item: abs(urlCaso(k)) },
 			],
 		},
@@ -1152,13 +1199,13 @@ ${ld({
 })}
 </head>
 <body>
-${header(true)}
+${header(true, `/proyectos/${k.slug}/`)}
 
 <main id="contenido">
-<nav class="crumbs label" aria-label="Ruta">
+<nav class="crumbs label" aria-label="${tr("Ruta", "Breadcrumb")}">
   <ol>
-    <li><a href="/">Inicio</a></li>
-    <li><a href="/#proyectos">Proyectos</a></li>
+    <li><a href="${P("/")}">${tr("Inicio", "Home")}</a></li>
+    <li><a href="${P("/#proyectos")}">${tr("Proyectos", "Projects")}</a></li>
     <li><span aria-current="page">${esc(k.nombre)}</span></li>
   </ol>
 </nav>
@@ -1166,29 +1213,29 @@ ${header(true)}
 <section class="svc-hero grid">
   <div class="svc-hero-title">
     <img class="caso-logo${k.logoWH && k.logoWH[0] / k.logoWH[1] < 2 ? " caso-logo-alto" : ""}" src="${k.logo}" alt="${esc(k.nombre)}" width="${(k.logoWH ?? [1414, 301])[0]}" height="${(k.logoWH ?? [1414, 301])[1]}">
-    <span class="label">Caso / ${esc(k.tipo)}</span>
+    <span class="label">${tr("Caso", "Case study")} / ${esc(k.tipo)}</span>
     <h1 class="display">${esc(k.titulo)}</h1>
   </div>
   <div class="svc-hero-side">
     <p class="lead">${esc(k.lead)}</p>
 ${k.sitio ? `    <div class="actions">
-      <a class="btn btn-fill" href="${k.sitio}" target="_blank" rel="noopener">Visitar el sitio →</a>
+      <a class="btn btn-fill" href="${k.sitio}" target="_blank" rel="noopener">${tr("Visitar el sitio", "Visit the site")} →</a>
     </div>` : `    <p class="tag">${esc(k.tags ?? "")}</p>`}
   </div>
 </section>
 
 ${bannerCaso(k, false)}
 
-<section class="section" aria-label="Ficha del proyecto">
+<section class="section" aria-label="${tr("Ficha del proyecto", "Project details")}">
   <dl class="caso-ficha">
-${k.ficha.map(([t, v]) => `    <div><dt class="label">${esc(t)}</dt><dd>${Array.isArray(v) ? `<a href="${v[1]}">${esc(v[0])}</a>` : esc(v)}</dd></div>`).join("\n")}
-${k.sitio ? `    <div><dt class="label">Sitio</dt><dd><a href="${k.sitio}" target="_blank" rel="noopener">${esc(k.sitio.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></dd></div>` : ""}
+${k.ficha.map(([t, v]) => `    <div><dt class="label">${esc(t)}</dt><dd>${Array.isArray(v) ? `<a href="${P(v[1])}">${esc(v[0])}</a>` : esc(v)}</dd></div>`).join("\n")}
+${k.sitio ? `    <div><dt class="label">${tr("Sitio", "Website")}</dt><dd><a href="${k.sitio}" target="_blank" rel="noopener">${esc(k.sitio.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a></dd></div>` : ""}
   </dl>
 </section>
 
 <section class="section" aria-labelledby="reto-titulo">
   <div class="split grid">
-    <div class="split-head"><h2 class="h2" id="reto-titulo">El reto</h2></div>
+    <div class="split-head"><h2 class="h2" id="reto-titulo">${tr("El reto", "The challenge")}</h2></div>
     <div class="split-body caso-texto">
 ${k.reto.map((p) => `      <p class="lead">${esc(p)}</p>`).join("\n")}
     </div>
@@ -1197,7 +1244,7 @@ ${k.reto.map((p) => `      <p class="lead">${esc(p)}</p>`).join("\n")}
 
 <section class="section" aria-labelledby="solucion-titulo">
   <div class="split grid">
-    <div class="split-head"><h2 class="h2" id="solucion-titulo">Lo que hicimos</h2></div>
+    <div class="split-head"><h2 class="h2" id="solucion-titulo">${tr("Lo que hicimos", "What we did")}</h2></div>
     <div class="split-body caso-texto">
 ${k.solucion.map((p) => `      <p class="lead">${esc(p)}</p>`).join("\n")}
     </div>
@@ -1205,16 +1252,16 @@ ${k.solucion.map((p) => `      <p class="lead">${esc(p)}</p>`).join("\n")}
 </section>
 
 ${k.diagramas ? diagramasSection(k) : ""}
-${k.largo ? `<section class="section caso-largo" aria-label="Página de inicio completa">
-  <h2 class="sr-only">Página de inicio</h2>
+${k.largo ? `<section class="section caso-largo" aria-label="${tr("Página de inicio completa", "Full home page")}">
+  <h2 class="sr-only">${tr("Página de inicio", "Home page")}</h2>
   <figure><img src="${k.largo[0]}" width="${k.largo[1]}" height="${k.largo[2]}" alt="${esc(k.largo[3])}" loading="lazy" decoding="async"></figure>
-  <figure class="caso-movil"><img src="${k.movil[0]}" width="${k.movil[1]}" height="${k.movil[2]}" alt="${esc(k.movil[3])}" loading="lazy" decoding="async"><figcaption class="tag grey">También pensado para el teléfono, donde cotizan muchos compradores.</figcaption></figure>
+  <figure class="caso-movil"><img src="${k.movil[0]}" width="${k.movil[1]}" height="${k.movil[2]}" alt="${esc(k.movil[3])}" loading="lazy" decoding="async"><figcaption class="tag grey">${tr("También pensado para el teléfono, donde cotizan muchos compradores.", "Designed for phones too, where many buyers request quotes.")}</figcaption></figure>
 </section>` : ""}
 ${k.identidad ? identidadSection(k) : ""}
 ${k.red ? redSection(k) : ""}
 
 <section class="section" aria-labelledby="incluye-titulo">
-  <div class="section-head"><h2 class="h2" id="incluye-titulo">Qué construimos</h2></div>
+  <div class="section-head"><h2 class="h2" id="incluye-titulo">${tr("Qué construimos", "What we built")}</h2></div>
   <div class="includes" style="padding-top:48px">
 ${k.incluye.map(([t, d], i) => `    <article class="include">
       <span class="num">${String(i + 1).padStart(2, "0")}</span>
@@ -1224,14 +1271,14 @@ ${k.incluye.map(([t, d], i) => `    <article class="include">
   </div>
 </section>
 
-<section class="section" aria-label="El proyecto en cifras">
+<section class="section" aria-label="${tr("El proyecto en cifras", "The project in numbers")}">
   <div class="caso-cifras">
 ${k.cifras.map(([n, t]) => `    <div><span class="display">${esc(n)}</span><span class="label">${esc(t)}</span></div>`).join("\n")}
   </div>
 </section>
 
 ${k.galeria ? `<section class="section" aria-labelledby="galeria-titulo">
-  <div class="section-head"><h2 class="h2" id="galeria-titulo">Más pantallas</h2></div>
+  <div class="section-head"><h2 class="h2" id="galeria-titulo">${tr("Más pantallas", "More screens")}</h2></div>
   <div class="caso-galeria">
 ${k.galeria.map(([src, w, h, alt]) => `    <figure><img src="${src}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption class="tag grey">${esc(alt.replace(/ de MIRSA Autopartes.*$/, "").replace(/ del sitio.*$/, ""))}</figcaption></figure>`).join("\n")}
   </div>
@@ -1240,13 +1287,13 @@ ${k.galeria.map(([src, w, h, alt]) => `    <figure><img src="${src}" width="${w}
 <section id="contacto" class="cta" aria-labelledby="cta-titulo">
   <div class="grid">
     <div class="cta-head">
-      <span class="label">Contacto</span>
-      <h2 class="display" id="cta-titulo">¿Tu empresa también merece hacer ruido?</h2>
+      <span class="label">${tr("Contacto", "Contact")}</span>
+      <h2 class="display" id="cta-titulo">${tr("¿Tu empresa también merece hacer ruido?", "Is your company ready to make some noise too?")}</h2>
     </div>
     <div class="cta-side">
-      <p class="lead">Cuéntanos qué hace tu empresa y a quién le vende. Te respondemos con una propuesta de siguiente paso.</p>
-      <a class="btn btn-inv" href="/contacto/">Cuéntanos tu proyecto</a>
-      <p class="label contacto-directo"><a class="js-mail" data-u="hola" data-d="isnom.org" href="/contacto/">hola [arroba] isnom.org</a> · <a class="js-wa" data-n="722782456525" href="/contacto/">WhatsApp</a></p>
+      <p class="lead">${tr("Cuéntanos qué hace tu empresa y a quién le vende. Te respondemos con una propuesta de siguiente paso.", "Tell us what your company does and who it sells to. We’ll get back to you with a proposed next step.")}</p>
+      <a class="btn btn-inv" href="${P("/contacto/")}">${tr("Cuéntanos tu proyecto", "Tell us about your project")}</a>
+      ${contactoDirecto()}
     </div>
   </div>
 </section>
@@ -1257,24 +1304,24 @@ ${footer()}
 </html>
 `;
 
-for (const k of casos) {
+const escribirCasos = () => { for (const k of casos) {
 	const out = join(root, "public", ...urlCaso(k).split("/").filter(Boolean), "index.html");
 	mkdirSync(dirname(out), { recursive: true });
 	writeFileSync(out, casoPage(k).replace("CSSV", (readFileSync(join(root, "index.html"), "utf8").match(/site\.css\?v=(\d+)/) ?? [, "1"])[1]));
 	console.log(urlCaso(k));
-}
+} };
 
 // Contacto
 const contactoPage = () => `<!doctype html>
-<html lang="es">
+<html lang="${LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contacto · ISNOM</title>
-<meta name="description" content="Cuéntanos tu proyecto. Escríbenos por el formulario, por correo o por WhatsApp y te respondemos con una propuesta de siguiente paso. ISNOM, Ciudad de México.">
+<title>${tr("Contacto", "Contact")} · ISNOM</title>
+<meta name="description" content="${tr("Cuéntanos tu proyecto. Escríbenos por el formulario, por correo o por WhatsApp y te respondemos con una propuesta de siguiente paso. ISNOM, Ciudad de México.", "Tell us about your project. Write to us through the form, by email or on WhatsApp and we’ll get back to you with a proposed next step. ISNOM, Mexico City.")}">
 <meta name="robots" content="${ROBOTS}">
-<link rel="canonical" href="${abs("/contacto/")}">
-${metaOG({ url: "/contacto/", titulo: "Contacto · ISNOM", desc: "Cuéntanos tu proyecto y te respondemos con una propuesta de siguiente paso.", img: "/img/og/contacto.jpg", alt: "¿Tienes una idea que aún no tiene forma? Contacto · ISNOM" })}
+${alternos("/contacto/")}
+${metaOG({ url: P("/contacto/"), titulo: `${tr("Contacto", "Contact")} · ISNOM`, desc: tr("Cuéntanos tu proyecto y te respondemos con una propuesta de siguiente paso.", "Tell us about your project and we’ll get back to you with a proposed next step."), img: "/img/og/contacto.jpg", alt: tr("¿Tienes una idea que aún no tiene forma? Contacto · ISNOM", "Got an idea that hasn’t taken shape yet? Contact · ISNOM") })}
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1"><meta name="theme-color" content="#6b7339">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1283,78 +1330,80 @@ ${metaOG({ url: "/contacto/", titulo: "Contacto · ISNOM", desc: "Cuéntanos tu 
 ${ld({
 	"@context": "https://schema.org",
 	"@type": "ContactPage",
-	name: "Contacto · ISNOM",
-	url: abs("/contacto/"),
-	about: { "@id": ORG_ID, "@type": "Organization", name: MARCA.nombre, address: { "@type": "PostalAddress", addressLocality: "Ciudad de México", addressCountry: "MX" } },
+	name: `${tr("Contacto", "Contact")} · ISNOM`,
+	url: abs(P("/contacto/")),
+	inLanguage: tr("es-MX", "en"),
+	about: { "@id": ORG_ID, "@type": "Organization", name: MARCA.nombre, address: { "@type": "PostalAddress", addressLocality: tr("Ciudad de México", "Mexico City"), addressCountry: "MX" } },
 })}
 </head>
 <body>
-${header(true)}
+${header(true, "/contacto/")}
 
 <main id="contenido">
-<nav class="crumbs label" aria-label="Ruta">
+<nav class="crumbs label" aria-label="${tr("Ruta", "Breadcrumb")}">
   <ol>
-    <li><a href="/">Inicio</a></li>
-    <li><span aria-current="page">Contacto</span></li>
+    <li><a href="${P("/")}">${tr("Inicio", "Home")}</a></li>
+    <li><span aria-current="page">${tr("Contacto", "Contact")}</span></li>
   </ol>
 </nav>
 
 <section class="svc-hero grid">
   <div class="svc-hero-title">
-    <span class="label">Contacto</span>
-    <h1 class="display">Cuéntanos tu proyecto.</h1>
+    <span class="label">${tr("Contacto", "Contact")}</span>
+    <h1 class="display">${tr("Cuéntanos tu proyecto.", "Tell us about your project.")}</h1>
   </div>
   <div class="svc-hero-side">
-    <p class="lead">Una idea, un problema por resolver o algo que todavía no tiene nombre. Escríbenos y te respondemos con una propuesta de siguiente paso.</p>
+    <p class="lead">${tr("Una idea, un problema por resolver o algo que todavía no tiene nombre. Escríbenos y te respondemos con una propuesta de siguiente paso.", "An idea, a problem to solve or something that doesn’t have a name yet. Write to us and we’ll get back to you with a proposed next step.")}</p>
   </div>
 </section>
 
-<section class="section contacto grid" aria-label="Formulario y datos de contacto">
+<section class="section contacto grid" aria-label="${tr("Formulario y datos de contacto", "Contact form and details")}">
   <div class="contacto-form">
-    <form id="form-contacto" action="/api/contacto" method="post" novalidate>
+    <form id="form-contacto" action="/api/contacto" method="post" novalidate data-lang="${LANG}">
+      <input type="hidden" name="idioma" value="${LANG}">
       <div class="campo-doble">
-        <label class="campo"><span class="label">Nombre</span><input name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></label>
-        <label class="campo"><span class="label">Correo</span><input name="correo" type="email" autocomplete="email" required maxlength="200"></label>
+        <label class="campo"><span class="label">${tr("Nombre", "Name")}</span><input name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></label>
+        <label class="campo"><span class="label">${tr("Correo", "Email")}</span><input name="correo" type="email" autocomplete="email" required maxlength="200"></label>
       </div>
       <div class="campo-doble">
-        <label class="campo"><span class="label">Empresa u organización <span class="grey">(opcional)</span></span><input name="empresa" type="text" autocomplete="organization" maxlength="160"></label>
-        <label class="campo"><span class="label">¿En qué te ayudamos?</span>
+        <label class="campo"><span class="label">${tr("Empresa u organización", "Company or organization")} <span class="grey">(${tr("opcional", "optional")})</span></span><input name="empresa" type="text" autocomplete="organization" maxlength="160"></label>
+        <label class="campo"><span class="label">${tr("¿En qué te ayudamos?", "How can we help?")}</span>
           <select name="servicio">
-            <option value="">Elige una opción</option>
+            <option value="">${tr("Elige una opción", "Choose an option")}</option>
 ${grupos.map((g) => `            <optgroup label="${esc(g.nombre)}">${todos.filter((x) => x.grupo === g.id).map((x) => `<option>${esc(x.nombre)}</option>`).join("")}</optgroup>`).join("\n")}
-            <option>Otro / todavía no lo sé</option>
+            <option>${tr("Otro / todavía no lo sé", "Other / not sure yet")}</option>
           </select>
         </label>
       </div>
-      <label class="campo"><span class="label">Mensaje</span><textarea name="mensaje" rows="7" required minlength="10" maxlength="5000" placeholder="Cuéntanos qué quieres construir, para cuándo y cualquier detalle que nos ayude."></textarea></label>
-      <div class="trampa" aria-hidden="true"><label>No llenes este campo <input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <label class="campo"><span class="label">${tr("Mensaje", "Message")}</span><textarea name="mensaje" rows="7" required minlength="10" maxlength="5000" placeholder="${tr("Cuéntanos qué quieres construir, para cuándo y cualquier detalle que nos ayude.", "Tell us what you want to build, when you need it and any detail that helps.")}"></textarea></label>
+      <div class="trampa" aria-hidden="true"><label>${tr("No llenes este campo", "Leave this field empty")} <input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label></div>
       <div class="form-pie">
-        <button class="btn btn-fill" type="submit">Enviar mensaje</button>
-        <p class="tag grey">Solo usamos tus datos para responderte.</p>
+        <button class="btn btn-fill" type="submit">${tr("Enviar mensaje", "Send message")}</button>
+        <p class="tag grey">${tr("Solo usamos tus datos para responderte.", "We only use your details to reply to you.")}</p>
       </div>
     </form>
     <p id="form-estado" class="form-estado" role="status" aria-live="polite"></p>
-    <noscript><p class="form-estado error">Para enviar el formulario activa JavaScript, o escríbenos a hola [arroba] isnom.org.</p></noscript>
+    <noscript><p class="form-estado error">${tr("Para enviar el formulario activa JavaScript, o escríbenos a hola [arroba] isnom.org.", "Turn on JavaScript to send the form, or email us at hola [at] isnom.org.")}</p></noscript>
   </div>
-  <aside class="contacto-datos" aria-label="Datos de contacto">
-    <div><span class="label">Correo</span><a class="h3s js-mail" data-u="hola" data-d="isnom.org" href="#">hola [arroba] isnom.org</a><a class="js-mail" data-u="jefte" data-d="isnom.org" href="#">jefte [arroba] isnom.org</a></div>
-    <div><span class="label">Teléfono y WhatsApp</span><a class="h3s js-tel" data-n="722782456525" href="#">+52 56 [número protegido]</a><a class="js-wa" data-n="722782456525" href="#">Escríbenos por WhatsApp →</a></div>
-    <div><span class="label">Estudio</span><span>And. 28 del Temoluco, Ciudad de México</span></div>
-    <div><span class="label">Redes</span><a href="https://www.instagram.com/isnommedia/" target="_blank" rel="noopener">Instagram · @isnommedia</a></div>
+  <aside class="contacto-datos" aria-label="${tr("Datos de contacto", "Contact details")}">
+    <div><span class="label">${tr("Correo", "Email")}</span><a class="h3s js-mail" data-u="hola" data-d="isnom.org" href="#">hola [${tr("arroba", "at")}] isnom.org</a><a class="js-mail" data-u="jefte" data-d="isnom.org" href="#">jefte [${tr("arroba", "at")}] isnom.org</a></div>
+    <div><span class="label">${tr("Teléfono y WhatsApp", "Phone and WhatsApp")}</span><a class="h3s js-tel" data-n="722782456525" href="#">+52 56 [${tr("número protegido", "protected number")}]</a><a class="js-wa" data-n="722782456525" href="#">${tr("Escríbenos por WhatsApp", "Message us on WhatsApp")} →</a></div>
+    <div><span class="label">${tr("Estudio", "Studio")}</span><span>And. 28 del Temoluco, ${tr("Ciudad de México", "Mexico City")}</span></div>
+    <div><span class="label">${tr("Redes", "Social")}</span><a href="https://www.instagram.com/isnommedia/" target="_blank" rel="noopener">Instagram · @isnommedia</a></div>
   </aside>
 </section>
 
 <section class="cta" aria-labelledby="cta-titulo">
   <div class="grid">
     <div class="cta-head">
-      <span class="label">Mientras tanto</span>
-      <h2 class="display" id="cta-titulo">Mira cómo hacemos ruido.</h2>
+      <span class="label">${tr("Mientras tanto", "Meanwhile")}</span>
+      <h2 class="display" id="cta-titulo">${tr("Mira cómo hacemos ruido.", "See how we make noise.")}</h2>
     </div>
     <div class="cta-side">
-      <p class="lead">Mientras te respondemos, revisa nuestros casos reales y los servicios con los que le damos forma a las ideas.</p>
+      <p class="lead">${tr("Mientras te respondemos, revisa nuestros casos reales y los servicios con los que le damos forma a las ideas.", "While we get back to you, take a look at our case studies and the services we use to give ideas their shape.")}</p>
       <div class="actions">
-        <a class="btn btn-inv" href="/#proyectos">Ver casos reales</a>
-        <a class="btn btn-inv-line" href="/#servicios">Ver servicios</a>
+        <a class="btn btn-inv" href="${P("/#proyectos")}">${tr("Ver casos reales", "See case studies")}</a>
+        <a class="btn btn-inv-line" href="${P("/#servicios")}">${tr("Ver servicios", "See services")}</a>
       </div>
     </div>
   </div>
@@ -1365,30 +1414,31 @@ ${footer()}
 </body>
 </html>
 `;
-{
-	const out = join(root, "public", "contacto", "index.html");
+const escribirContacto = () => {
+	const out = join(root, "public", ...P("/contacto/").split("/").filter(Boolean), "index.html");
 	mkdirSync(dirname(out), { recursive: true });
 	writeFileSync(out, contactoPage().replaceAll("CSSV", (readFileSync(join(root, "index.html"), "utf8").match(/site\.css\?v=(\d+)/) ?? [, "1"])[1]));
-	console.log("/contacto/");
-}
+	console.log(P("/contacto/"));
+};
 
 // Páginas legales: /privacy/, /terms/, /tyc/ (mismas rutas que en isnom.org; solo se enlazan en el pie
 // y, la de venta, desde Tech Supply)
 const enlazar = (t) => esc(t)
 	.replace(/https:\/\/[a-z.]+\.org\/?/g, (u) => `<a href="${u}">${u.replace(/\/$/, "")}</a>`)
-	.replace(/\(\/privacy\/\)/, '(<a href="/privacy/">ver política</a>)');
+	.replace(/\(\/privacy\/\)/, () => `(<a href="${P("/privacy/")}">${tr("ver política", "see policy")}</a>)`);
 const legalPage = (d) => {
-	const url = `/${d.slug}/`;
+	const rutaEs = `/${d.slug}/`;
+	const url = P(rutaEs);
 	const otros = legales.filter((o) => o !== d);
 	return `<!doctype html>
-<html lang="es">
+<html lang="${LANG}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(d.titulo)} · ISNOM</title>
 <meta name="description" content="${esc(d.descripcion)}">
 <meta name="robots" content="${ROBOTS}">
-<link rel="canonical" href="${abs(url)}">
+${alternos(rutaEs)}
 ${metaOG({ url, titulo: `${d.titulo} · ISNOM`, desc: d.lead, img: `/img/og/${d.slug}.jpg`, alt: `${d.titulo} · ISNOM` })}
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1"><meta name="theme-color" content="#6b7339">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1398,18 +1448,18 @@ ${metaOG({ url, titulo: `${d.titulo} · ISNOM`, desc: d.lead, img: `/img/og/${d.
 ${ld({
 	"@context": "https://schema.org",
 	"@graph": [
-		{ "@type": "WebPage", "@id": abs(url) + "#pagina", name: d.titulo, description: d.descripcion, url: abs(url), inLanguage: "es-MX", publisher: { "@id": ORG_ID, "@type": "Organization", name: MARCA.nombre } },
-		{ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: abs("/") }, { "@type": "ListItem", position: 2, name: d.titulo, item: abs(url) }] },
+		{ "@type": "WebPage", "@id": abs(url) + "#pagina", name: d.titulo, description: d.descripcion, url: abs(url), inLanguage: tr("es-MX", "en"), publisher: { "@id": ORG_ID, "@type": "Organization", name: MARCA.nombre } },
+		{ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: tr("Inicio", "Home"), item: abs(P("/")) }, { "@type": "ListItem", position: 2, name: d.titulo, item: abs(url) }] },
 	],
 })}
 </head>
 <body>
-${header(false)}
+${header(false, rutaEs)}
 
 <main id="contenido">
-<nav class="crumbs label" aria-label="Ruta">
+<nav class="crumbs label" aria-label="${tr("Ruta", "Breadcrumb")}">
   <ol>
-    <li><a href="/">Inicio</a></li>
+    <li><a href="${P("/")}">${tr("Inicio", "Home")}</a></li>
     <li><span aria-current="page">${esc(d.corto)}</span></li>
   </ol>
 </nav>
@@ -1421,29 +1471,29 @@ ${header(false)}
   </div>
   <div class="svc-hero-side">
     <p class="lead">${esc(d.lead)}</p>
-    ${d.actualizado ? `<p class="tag grey">Última actualización: ${esc(d.actualizado)}</p>` : `<p class="tag grey">Grupo ISNOM</p>`}
+    ${d.actualizado ? `<p class="tag grey">${tr("Última actualización", "Last updated")}: ${esc(d.actualizado)}</p>` : `<p class="tag grey">Grupo ISNOM</p>`}
   </div>
 </section>
 
 <section class="section" aria-labelledby="corto-titulo">
-  <div class="section-head"><h2 class="h2" id="corto-titulo">En corto</h2></div>
+  <div class="section-head"><h2 class="h2" id="corto-titulo">${tr("En corto", "In short")}</h2></div>
   <ul class="legal-resumen">
 ${d.resumen.map(([t, x], i) => `    <li${i % 2 ? ' class="alt"' : ""}><span class="label">${String(i + 1).padStart(2, "0")}</span><span class="legal-resumen-t">${esc(t)}</span><span>${esc(x)}</span></li>`).join("\n")}
   </ul>
-  <p class="tag grey legal-nota">Este resumen es una guía rápida; lo que aplica es el texto completo de abajo.</p>
+  <p class="tag grey legal-nota">${tr("Este resumen es una guía rápida; lo que aplica es el texto completo de abajo.", "This summary is a quick guide; the full text below is what applies.")}</p>
 </section>
 
 <section class="section" aria-labelledby="diag-titulo">
-  <div class="section-head"><h2 class="h2" id="diag-titulo">Cómo funciona</h2></div>
+  <div class="section-head"><h2 class="h2" id="diag-titulo">${tr("Cómo funciona", "How it works")}</h2></div>
 ${d.diagramas.map((x) => `  <div class="caso-diagrama">${diagrama(x)}</div>`).join("\n")}
 </section>
 
 <section class="section legal grid" aria-labelledby="texto-titulo">
   <aside class="legal-indice">
-    <h2 class="label" id="texto-titulo">Contenido</h2>
+    <h2 class="label" id="texto-titulo">${tr("Contenido", "Contents")}</h2>
     <ol>
 ${d.secciones.map((x, i) => `      <li><a href="#s${i + 1}">${esc(x.t)}</a></li>`).join("\n")}
-      <li><a href="#contacto-legal">Contacto</a></li>
+      <li><a href="#contacto-legal">${tr("Contacto", "Contact")}</a></li>
     </ol>
   </aside>
   <article class="legal-texto">
@@ -1453,18 +1503,18 @@ ${d.secciones.map((x, i) => `    <section id="s${i + 1}">
 ${x.b.map((b) => Array.isArray(b) ? `      <ul>${b.map((li) => `<li>${enlazar(li)}</li>`).join("")}</ul>` : `      <p>${enlazar(b)}</p>`).join("\n")}
     </section>`).join("\n")}
     <section id="contacto-legal" class="legal-contacto">
-      <h3 class="h3s"><span class="legal-num">${d.secciones.length + 1}.</span> Contacto</h3>
+      <h3 class="h3s"><span class="legal-num">${d.secciones.length + 1}.</span> ${tr("Contacto", "Contact")}</h3>
       <p>${esc(d.contacto)}</p>
-      <p><strong>${d.slug === "tyc" ? "Grupo ISNOM · Relaciones Comerciales" : "ISNOM Studios" + " · Shalah"}</strong><br>
-      Correo: <a class="js-mail" data-u="${d.slug === "tyc" ? "hola" : "jefte"}" data-d="isnom.org" href="/contacto/">${d.slug === "tyc" ? "hola" : "jefte"} [arroba] isnom.org</a><br>
-      Sitio web: <a href="https://isnom.org">https://isnom.org</a>${d.slug === "tyc" ? `<br>Formulario: <a href="/contacto/">isnom.org/contacto</a>` : `<br>Shalah: <a href="https://send.isnom.org">https://send.isnom.org</a>`}</p>
+      <p><strong>${d.slug === "tyc" ? tr("Grupo ISNOM · Relaciones Comerciales", "Grupo ISNOM · Business Relations") : "ISNOM Studios · Shalah · Polaris"}</strong><br>
+      ${tr("Correo", "Email")}: <a class="js-mail" data-u="${d.slug === "tyc" ? "hola" : "jefte"}" data-d="isnom.org" href="${P("/contacto/")}">${d.slug === "tyc" ? "hola" : "jefte"} [${tr("arroba", "at")}] isnom.org</a><br>
+      ${tr("Sitio web", "Website")}: <a href="https://isnom.org">https://isnom.org</a>${d.slug === "tyc" ? `<br>${tr("Formulario", "Form")}: <a href="${P("/contacto/")}">isnom.org${P("/contacto/").replace(/\/$/, "")}</a>` : `<br>Shalah: <a href="https://send.isnom.org">https://send.isnom.org</a><br>Polaris: <a href="https://polaris.isnom.dev">https://polaris.isnom.dev</a>`}</p>
     </section>
   </article>
 </section>
 
-<section class="section" aria-label="Otros documentos legales">
+<section class="section" aria-label="${tr("Otros documentos legales", "Other legal documents")}">
   <div class="others">
-${otros.map((o) => `    <a href="/${o.slug}/"><span>${esc(o.titulo)}</span><span aria-hidden="true">→</span></a>`).join("\n")}
+${otros.map((o) => `    <a href="${P(`/${o.slug}/`)}"><span>${esc(o.titulo)}</span><span aria-hidden="true">→</span></a>`).join("\n")}
   </div>
 </section>
 </main>
@@ -1474,53 +1524,27 @@ ${footer()}
 </html>
 `;
 };
-for (const d of legales) {
-	const out = join(root, "public", d.slug, "index.html");
+const escribirLegales = () => { for (const d of legales) {
+	const out = join(root, "public", ...P(`/${d.slug}/`).split("/").filter(Boolean), "index.html");
 	mkdirSync(dirname(out), { recursive: true });
 	writeFileSync(out, legalPage(d).replaceAll("CSSV", (readFileSync(join(root, "index.html"), "utf8").match(/site\.css\?v=(\d+)/) ?? [, "1"])[1]));
-	console.log(`/${d.slug}/`);
-}
+	console.log(P(`/${d.slug}/`));
+} };
 
-// Portada: tarjetas de casos entre marcadores
+// Portada: tarjetas de casos en una fila (imagen, tipo y nombre; el detalle está en cada caso)
 const tarjetasCasos = () => casos.map((k) => `    <article class="case">
       ${bannerCaso(k, true)}
       <div class="case-meta label"><span>${esc(k.tipo)}</span><span class="grey">${esc(k.nombre)}</span></div>
       <h3 class="h3">${esc(k.nombre)}</h3>
-      <p>${esc(k.portadaTexto)}</p>
-      <a class="tag" style="color:var(--ink)" href="${urlCaso(k)}">Ver caso →</a>
     </article>`).join("\n");
 
-// Portada: actualiza la lista de servicios y el pie entre marcadores
-{
-	const indexPath = join(root, "index.html");
-	let html = readFileSync(indexPath, "utf8");
-	const swap = (name, content) => {
-		const re = new RegExp(`<!-- ${name}:inicio -->[\\s\\S]*?<!-- ${name}:fin -->`);
-		if (!re.test(html)) throw new Error("Falta el marcador " + name + " en index.html");
-		html = html.replace(re, `<!-- ${name}:inicio -->\n${content}\n<!-- ${name}:fin -->`);
-	};
-	swap("servicios", listaPortada());
-	swap("pie", footerHtml());
-	swap("casos", tarjetasCasos());
-	// En la portada los casos van en una fila: imagen, tipo y nombre (el detalle está en cada caso)
-	html = html.replace(/(<article class="case">[\s\S]*?)<p>[\s\S]*?<\/p>\s*<a class="tag"[^>]*>Ver caso →<\/a>/g, "$1");
-	html = html.replace(/\d+ servicios \+ soporte y equipo/, `${String(servicios.length - 1).padStart(2, "0")} servicios + soporte y equipo`);
-	writeFileSync(indexPath, html);
-	console.log("index.html");
-}
+const versionCss = () => (readFileSync(join(root, "index.html"), "utf8").match(/site\.css\?v=(\d+)/) ?? [, "1"])[1];
+const descripcionMarca = () => tr(MARCA.descripcion, "A creative technology and design lab in Mexico. We build platforms, systems and digital products, and create brands, content and live production.");
 
-// SEO: portada, robots.txt, sitemap.xml, llms.txt, llms-full.txt y encabezados
-{
-	const pub = (f) => join(root, "public", f);
-	const hoy = new Date().toISOString().slice(0, 10);
-	const urls = ["/", ...todos.map(urlDe), ...casos.map(urlCaso), "/contacto/", ...legales.map((d) => `/${d.slug}/`)];
-
-	// Portada: metadatos y datos estructurados entre marcadores
-	const indexPath = join(root, "index.html");
-	let html = readFileSync(indexPath, "utf8");
-	const seoPortada = `<meta name="robots" content="${ROBOTS}">
-<link rel="canonical" href="${abs("/")}">
-${metaOG({ url: "/", titulo: "ISNOM · Laboratorio creativo", desc: "Le damos forma a lo que todavía no existe. De la idea al producto en producción.", img: "/img/og/inicio.jpg", alt: "ISNOM · Laboratorio creativo. Sueña, crea, inspira." })}
+// Portada: metadatos y datos estructurados
+const seoPortada = () => `<meta name="robots" content="${ROBOTS}">
+${alternos("/")}
+${metaOG({ url: P("/"), titulo: tr("ISNOM · Laboratorio creativo", "ISNOM · Creative lab"), desc: tr("Le damos forma a lo que todavía no existe. De la idea al producto en producción.", "We give shape to what doesn’t exist yet. From idea to product in production."), img: "/img/og/inicio.jpg", alt: tr("ISNOM · Laboratorio creativo. Sueña, crea, inspira.", "ISNOM · Creative lab. Dream, create, inspire.") })}
 ${ld({
 	"@context": "https://schema.org",
 	"@graph": [
@@ -1533,14 +1557,14 @@ ${ld({
 			url: abs("/"),
 			logo: abs(MARCA.logo),
 			image: abs("/img/og/inicio.jpg"),
-			slogan: MARCA.eslogan,
-			description: MARCA.descripcion,
+			slogan: tr(MARCA.eslogan, "Be yourself"),
+			description: descripcionMarca(),
 			address: { "@type": "PostalAddress", addressCountry: MARCA.pais },
-			areaServed: { "@type": "Country", name: "México" },
+			areaServed: { "@type": "Country", name: tr("México", "Mexico") },
 			knowsAbout: servicios.map((s) => s.nombre).concat(["Tech Supply"]),
 			hasOfferCatalog: {
 				"@type": "OfferCatalog",
-				name: "Servicios de ISNOM",
+				name: tr("Servicios de ISNOM", "ISNOM services"),
 				itemListElement: grupos.map((g) => ({
 					"@type": "OfferCatalog",
 					name: g.nombre,
@@ -1553,24 +1577,92 @@ ${ld({
 			"@id": SITIO + "/#sitio",
 			url: abs("/"),
 			name: MARCA.nombre,
-			description: MARCA.descripcion,
-			inLanguage: "es-MX",
+			description: descripcionMarca(),
+			inLanguage: ["es-MX", "en"],
 			publisher: { "@id": ORG_ID },
 		},
 	],
 })}`;
-	const re = /<!-- seo:inicio -->[\s\S]*?<!-- seo:fin -->/;
-	if (!re.test(html)) throw new Error("Falta el marcador seo en index.html");
-	html = html.replace(re, `<!-- seo:inicio -->\n${seoPortada}\n<!-- seo:fin -->`);
-	writeFileSync(indexPath, html);
 
-	// Datos para scripts/og.mjs (miniaturas de servicios, portada y contacto)
-	ogPaginas.push(
-		{ archivo: "inicio", etiqueta: "Laboratorio creativo", titulo: "Le damos forma a lo que todavía no existe", lead: "Sueña, crea, inspira." },
-		...todos.map((s) => ({ archivo: s.slug, etiqueta: s.num === "+" ? s.nombre : `${s.num} / ${s.nombre}`, titulo: s.titulo, lead: s.lead, imagen: s.imagen?.[0] })),
-		{ archivo: "contacto", etiqueta: "Contacto", titulo: "¿Tienes una idea que aún no tiene forma?", lead: "Cuéntanos tu proyecto y te respondemos con una propuesta de siguiente paso." },
-		...legales.map((d) => ({ archivo: d.slug, etiqueta: `Legal · ${d.corto}`, titulo: d.h1, lead: d.titulo })),
-	);
+// Portada: el español se edita en index.html; el inglés en scripts/plantillas/en.html y se publica en
+// /en/. Aquí se rellenan los marcadores (servicios, casos, pie, SEO y selector de idioma).
+const escribirPortada = () => {
+	const plantilla = LANG === "en" ? join(root, "scripts", "plantillas", "en.html") : join(root, "index.html");
+	const destino = LANG === "en" ? join(root, "public", "en", "index.html") : plantilla;
+	let html = readFileSync(plantilla, "utf8");
+	const swap = (name, content) => {
+		const re = new RegExp(`<!-- ${name}:inicio -->[\\s\\S]*?<!-- ${name}:fin -->`);
+		if (!re.test(html)) throw new Error(`Falta el marcador ${name} en ${plantilla}`);
+		html = html.replace(re, `<!-- ${name}:inicio -->\n${content}\n<!-- ${name}:fin -->`);
+	};
+	swap("seo", seoPortada());
+	swap("idioma", selector("/"));
+	swap("servicios", listaPortada());
+	swap("casos", tarjetasCasos());
+	swap("pie", footerHtml());
+	const n = String(servicios.length - 1).padStart(2, "0");
+	html = html.replace(/\d+ servicios \+ soporte y equipo/, `${n} servicios + soporte y equipo`).replace(/\d+ services \+ support and equipment/, `${n} services + support and equipment`);
+	if (LANG === "en") html = html.replace(/site\.css\?v=\d+/, `site.css?v=${versionCss()}`);
+	mkdirSync(dirname(destino), { recursive: true });
+	writeFileSync(destino, html);
+	console.log(LANG === "en" ? "/en/ (public/en/index.html)" : "index.html");
+};
+
+// 404: misma versión de estilos que la portada; la de inglés la sirve el Worker para rutas /en/
+const escribir404 = () => {
+	const p404 = join(root, "public", "404.html");
+	const es = readFileSync(p404, "utf8").replace(/site\.css\?v=\d+/, `site.css?v=${versionCss()}`);
+	if (LANG === "es") return writeFileSync(p404, es);
+	const en = es
+		.replace('<html lang="es">', '<html lang="en">')
+		.replace("<title>Página no encontrada · ISNOM</title>", "<title>Page not found · ISNOM</title>")
+		.replace('href="/" aria-label="ISNOM, ir al inicio"', 'href="/en/" aria-label="ISNOM, go to home"')
+		.replace("<h1 class=\"display\">Esta página no hace ruido.</h1>", "<h1 class=\"display\">This page isn’t making any noise.</h1>")
+		.replace(/<p class="lead"([^>]*)>No encontramos[^<]*<\/p>/, "<p class=\"lead\"$1>We couldn’t find what you were looking for. The address may have changed, or the page no longer exists.</p>")
+		.replace('<a class="btn btn-fill" href="/">Ir al inicio</a>', '<a class="btn btn-fill" href="/en/">Go to home</a>')
+		.replace('<a class="btn btn-line" href="/#servicios">Ver servicios</a>', '<a class="btn btn-line" href="/en/#services">See services</a>');
+	if (/Página no encontrada|Ir al inicio|No encontramos/.test(en)) throw new Error("404 en inglés incompleta");
+	mkdirSync(join(root, "public", "en"), { recursive: true });
+	writeFileSync(join(root, "public", "en", "404.html"), en);
+};
+
+// ── Generación: primero español, luego inglés ───────────────────────────────
+const ES = { servicios, techSupply, casos, grupos, productos, contenido, legales };
+const EN = { ...enServicios, ...enCasos, ...enContenido, ...enLegales };
+const usar = (lang) => {
+	LANG = lang;
+	const d = lang === "en" ? EN : ES;
+	({ servicios, techSupply, casos, grupos, productos, contenido, legales } = d);
+	todos = [...servicios, techSupply];
+};
+for (const lang of ["es", "en"]) {
+	usar(lang);
+	escribirServicios();
+	escribirCasos();
+	escribirContacto();
+	escribirLegales();
+	escribirPortada();
+	escribir404();
+}
+
+// SEO: robots.txt, sitemap.xml, llms.txt, llms-full.txt, miniaturas y encabezados
+{
+	const pub = (f) => join(root, "public", f);
+	const hoy = new Date().toISOString().slice(0, 10);
+	usar("es");
+	const rutasEs = ["/", ...todos.map(urlDeEs), ...casos.map((k) => `/proyectos/${k.slug}/`), "/contacto/", ...legales.map((d) => `/${d.slug}/`)];
+
+	// Datos para scripts/og.mjs (miniaturas de servicios, portada, contacto y legales; en inglés en img/og/en/)
+	const og = (pre) => [
+		{ archivo: `${pre}inicio`, etiqueta: tr("Laboratorio creativo", "Creative lab"), titulo: tr("Le damos forma a lo que todavía no existe", "We give shape to what doesn’t exist yet"), lead: tr("Sueña, crea, inspira.", "Dream, create, inspire.") },
+		...todos.map((s) => ({ archivo: pre + s.slug, etiqueta: s.num === "+" ? s.nombre : `${s.num} / ${s.nombre}`, titulo: s.titulo, lead: s.lead, imagen: s.imagen?.[0] })),
+		{ archivo: `${pre}contacto`, etiqueta: tr("Contacto", "Contact"), titulo: tr("¿Tienes una idea que aún no tiene forma?", "Got an idea that hasn’t taken shape yet?"), lead: tr("Cuéntanos tu proyecto y te respondemos con una propuesta de siguiente paso.", "Tell us about your project and we’ll get back to you with a proposed next step.") },
+		...legales.map((d) => ({ archivo: pre + d.slug, etiqueta: `Legal · ${d.corto}`, titulo: d.h1, lead: d.titulo })),
+	];
+	ogPaginas.push(...og(""));
+	usar("en");
+	ogPaginas.push(...og("en/").map((p) => ({ ...p, lang: "en" })));
+	usar("es");
 	writeFileSync(join(root, "scripts", "og-paginas.json"), JSON.stringify(ogPaginas, null, "\t") + "\n");
 
 	// robots.txt (en modo oculto solo entran los bots que arman la vista previa al compartir;
@@ -1579,10 +1671,11 @@ ${ld({
 		? `# Sitio en preparación: no indexar hasta el lanzamiento en ${SITIO}\n# Vistas previas al compartir enlaces\nUser-agent: facebookexternalhit\nUser-agent: Facebot\nUser-agent: Twitterbot\nUser-agent: LinkedInBot\nUser-agent: WhatsApp\nUser-agent: TelegramBot\nUser-agent: Slackbot-LinkExpanding\nUser-agent: Discordbot\nAllow: /\n\nUser-agent: *\nDisallow: /\n`
 		: `# ${MARCA.nombre} · ${SITIO}\n# Buscadores y asistentes de IA son bienvenidos.\nUser-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`);
 
-	// sitemap.xml
+	// sitemap.xml: cada página en los dos idiomas, con sus versiones alternas
+	const alt = (u) => `<xhtml:link rel="alternate" hreflang="es-MX" href="${abs(u)}"/><xhtml:link rel="alternate" hreflang="en" href="${abs(aEn(u))}"/><xhtml:link rel="alternate" hreflang="x-default" href="${abs(u)}"/>`;
 	writeFileSync(pub("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${abs(u)}</loc><lastmod>${hoy}</lastmod><changefreq>monthly</changefreq><priority>${u === "/" ? "1.0" : "0.8"}</priority></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${rutasEs.flatMap((u) => [u, aEn(u)].map((loc) => `  <url><loc>${abs(loc)}</loc>${alt(u)}<lastmod>${hoy}</lastmod><changefreq>monthly</changefreq><priority>${u === "/" ? "1.0" : "0.8"}</priority></url>`)).join("\n")}
 </urlset>
 `);
 
@@ -1604,6 +1697,7 @@ ${casos.map((k) => `- [${k.nombre}](${abs(urlCaso(k))}): ${k.descripcion}`).join
 
 - [Detalle completo de servicios y preguntas frecuentes](${abs("/llms-full.txt")})
 - [Inicio](${abs("/")})
+- [English version](${abs("/en/")})
 `);
 
 	// llms-full.txt (todo el contenido de servicios en texto plano)
@@ -1625,12 +1719,5 @@ ${casos.map((k) => `- [${k.nombre}](${abs(urlCaso(k))}): ${k.descripcion}`).join
 		? `/*\n  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex\n`
 		: `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 
-	console.log(`SEO: ${OCULTO ? "OCULTO (no indexable)" : "PÚBLICO"} · ${urls.length} URLs`);
-}
-
-// 404: misma versión de estilos que la portada
-{
-	const v = (readFileSync(join(root, "index.html"), "utf8").match(/site\.css\?v=(\d+)/) ?? [, "1"])[1];
-	const p404 = join(root, "public", "404.html");
-	writeFileSync(p404, readFileSync(p404, "utf8").replace(/site\.css\?v=\d+/, `site.css?v=${v}`));
+	console.log(`SEO: ${OCULTO ? "OCULTO (no indexable)" : "PÚBLICO"} · ${rutasEs.length * 2} URLs`);
 }

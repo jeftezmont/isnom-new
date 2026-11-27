@@ -1,7 +1,7 @@
 // Correo de aviso cuando alguien escribe en el formulario de contacto.
 // HTML con tablas y estilos en línea para que se vea bien en Gmail, Outlook y Apple Mail.
 
-export type Mensaje = { fecha: string; nombre: string; correo: string; empresa: string; servicio: string; mensaje: string; pais: string };
+export type Mensaje = { fecha: string; nombre: string; correo: string; empresa: string; servicio: string; mensaje: string; pais: string; idioma?: "es" | "en" };
 
 const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -25,8 +25,10 @@ export function correoContacto(m: Mensaje, origen: string) {
 	const fecha = new Date(m.fecha).toLocaleString("es-MX", { timeZone: "America/Mexico_City", dateStyle: "full", timeStyle: "short" });
 	const primerNombre = m.nombre.split(/\s+/)[0];
 	const nombrePais = pais(m.pais);
-	const asuntoRespuesta = encodeURIComponent("Re: tu mensaje a ISNOM");
-	const cuerpoRespuesta = encodeURIComponent(`Hola, ${primerNombre}:\n\nGracias por escribirnos. `);
+	// Si escribió desde la versión en inglés, el borrador de respuesta va en inglés
+	const en = m.idioma === "en";
+	const asuntoRespuesta = encodeURIComponent(en ? "Re: your message to ISNOM" : "Re: tu mensaje a ISNOM");
+	const cuerpoRespuesta = encodeURIComponent(en ? `Hi ${primerNombre},\n\nThanks for reaching out. ` : `Hola, ${primerNombre}:\n\nGracias por escribirnos. `);
 	const responder = `mailto:${encodeURIComponent(m.correo)}?subject=${asuntoRespuesta}&body=${cuerpoRespuesta}`;
 
 	const filas: [string, string][] = [
@@ -34,6 +36,7 @@ export function correoContacto(m: Mensaje, origen: string) {
 		...(m.empresa ? [["Empresa", esc(m.empresa)] as [string, string]] : []),
 		...(m.servicio ? [["Servicio", esc(m.servicio)] as [string, string]] : []),
 		...(nombrePais ? [["Desde", esc(nombrePais)] as [string, string]] : []),
+		...(m.idioma === "en" ? [["Idioma", "Inglés: escribió desde isnom.org/en/"] as [string, string]] : []),
 		["Recibido", esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))],
 	];
 
@@ -108,6 +111,7 @@ ${filas.map(([k, v]) => `      <tr><td width="110" valign="top" style="padding:1
 		...(m.empresa ? [`Empresa: ${m.empresa}`] : []),
 		...(m.servicio ? [`Servicio: ${m.servicio}`] : []),
 		...(nombrePais ? [`Desde: ${nombrePais}`] : []),
+		...(m.idioma === "en" ? ["Idioma: inglés (isnom.org/en/)"] : []),
 		`Recibido: ${fecha}`,
 		"",
 		`Responde a este correo para contestarle directo a ${primerNombre}.`,

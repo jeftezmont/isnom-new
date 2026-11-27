@@ -17,7 +17,7 @@ const solo = process.argv.slice(2);
 const pub = (r) => pathToFileURL(join(root, "public", r)).href;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-const html = (p) => `<!doctype html><html lang="es"><head><meta charset="utf-8">
+const html = (p) => `<!doctype html><html lang="${p.lang ?? "es"}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Karla:wght@400;700&display=block">
 <style>
 @font-face{font-family:"Chaney";src:url("${pub("fonts/chaney-ultraextended.otf")}")}
@@ -38,7 +38,7 @@ p{font-family:Karla,sans-serif;font-size:25px;line-height:1.3;letter-spacing:-.8
 <div class="txt">
   <div class="top"><img src="${pub("img/isnom.svg")}" alt=""><span class="label">${esc(p.etiqueta)}</span></div>
   <div class="mid"><h1>${esc(p.titulo)}</h1><p>${esc(p.lead)}</p></div>
-  <div class="bottom"><span class="label">isnom.org</span><span class="ruido">HAZ RUIDO</span></div>
+  <div class="bottom"><span class="label">isnom.org</span><span class="ruido">${p.lang === "en" ? "BE YOURSELF" : "HAZ RUIDO"}</span></div>
 </div>
 ${p.imagen ? `<img class="foto" src="${pub(p.imagen.replace(/^\//, ""))}" alt="">` : ""}
 </div></body></html>`;
@@ -50,6 +50,8 @@ for (const p of paginas) {
 	const fuente = join(tmp, `${p.archivo}.html`);
 	const png = join(tmp, `${p.archivo}.png`);
 	const jpg = join(root, "public", "img", "og", `${p.archivo}.jpg`);
+	mkdirSync(dirname(fuente), { recursive: true });
+	mkdirSync(dirname(jpg), { recursive: true });
 	writeFileSync(fuente, html(p));
 	execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
 		"--force-device-scale-factor=1", "--window-size=1200,630", "--virtual-time-budget=8000",

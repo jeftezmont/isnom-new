@@ -20,6 +20,10 @@
 
 	var form = document.getElementById("form-contacto");
 	if (!form) return;
+	var en = form.dataset.lang === "en";
+	var T = en
+		? { enviando: "Sending…", gracias: "Thanks! We got your message and will write back soon.", error: "We couldn’t send your message. Try again or email us.", red: "We couldn’t send your message. Check your connection or email us.", enviar: "Send message" }
+		: { enviando: "Enviando…", gracias: "¡Gracias! Recibimos tu mensaje y te escribimos pronto.", error: "No pudimos enviar tu mensaje. Intenta de nuevo o escríbenos por correo.", red: "No pudimos enviar tu mensaje. Revisa tu conexión o escríbenos por correo.", enviar: "Enviar mensaje" };
 	var inicio = Date.now();
 	var estado = document.getElementById("form-estado");
 	var boton = form.querySelector("button[type=submit]");
@@ -38,7 +42,7 @@
 		datos.k = btoa(String(inicio)).split("").reverse().join("");
 		datos.i = inicio;
 		boton.disabled = true;
-		boton.textContent = "Enviando…";
+		boton.textContent = T.enviando;
 		fetch("/api/contacto", {
 			method: "POST",
 			headers: { "content-type": "application/json" },
@@ -50,19 +54,19 @@
 					form.reset();
 					form.hidden = true;
 					estado.className = "form-estado ok";
-					estado.textContent = "¡Gracias! Recibimos tu mensaje y te escribimos pronto.";
+					estado.textContent = T.gracias;
 				} else {
 					estado.className = "form-estado error";
-					estado.textContent = r.j.error || "No pudimos enviar tu mensaje. Intenta de nuevo o escríbenos por correo.";
+					estado.textContent = r.j.error || T.error;
 				}
 			})
 			.catch(function () {
 				estado.className = "form-estado error";
-				estado.textContent = "No pudimos enviar tu mensaje. Revisa tu conexión o escríbenos por correo.";
+				estado.textContent = T.red;
 			})
 			.finally(function () {
 				boton.disabled = false;
-				boton.textContent = "Enviar mensaje";
+				boton.textContent = T.enviar;
 			});
 	});
 })();

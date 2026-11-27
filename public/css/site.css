@@ -615,3 +615,14 @@ a.conste-item:hover,a.conste-item:focus-visible{background:var(--olive-claro);te
 }
 @media (max-width:720px){.cases2 .case{flex-basis:72%}.slider-nav{display:none}}
 @media (prefers-reduced-motion: reduce){.slider-btn{transition:none}}
+/* Selector de idioma: discreto, al final del encabezado */
+.site-header #menu{margin-left:auto}
+.idioma{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1}
+.idioma a{color:var(--grey);text-decoration:none;padding:6px 0}
+.idioma a+a::before{content:"/";margin-right:6px;color:var(--line)}
+.idioma a[aria-current]{color:var(--ink)}
+.idioma a:hover,.idioma a:focus-visible{color:var(--ink)}
+@media (max-width:720px){.site-header nav.idioma{display:flex;position:static;padding:0;border:0;background:none;order:2;margin-left:auto}.menu-toggle{order:3}}
+/* Frase más larga en la banda (inglés: «Be yourself») */
+.haz-ruido.largo{font-size:clamp(32px,6.6vw,104px)}
+@media (max-width:720px){.haz-ruido.largo{font-size:clamp(18px,6.2vw,40px)}}

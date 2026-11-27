@@ -105,5 +105,128 @@
 		"etiqueta": "Legal · Términos de venta",
 		"titulo": "Comprar con nosotros, sin letras chiquitas.",
 		"lead": "Términos y Condiciones Generales de Venta"
+	},
+	{
+		"archivo": "en/inicio",
+		"etiqueta": "Creative lab",
+		"titulo": "We give shape to what doesn’t exist yet",
+		"lead": "Dream, create, inspire.",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/sitios-y-plataformas-web",
+		"etiqueta": "01 / Websites and web platforms",
+		"titulo": "Fast sites that are easy to manage",
+		"lead": "Company websites, content-managed sites and online stores built to grow with you.",
+		"imagen": "/img/servicios/sitios-y-plataformas-web.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/software-a-la-medida",
+		"etiqueta": "02 / Custom software",
+		"titulo": "Systems and digital products built for you",
+		"lead": "ERP, CRM and SaaS products built around the way you work, from idea to production.",
+		"imagen": "/img/servicios/software-a-la-medida.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/automatizacion-con-ia",
+		"etiqueta": "03 / AI automation",
+		"titulo": "Less repetitive work for your team",
+		"lead": "Agents, automated workflows and internal assistants connected to your tools and your data.",
+		"imagen": "/img/servicios/automatizacion-con-ia.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/eventos-digitales",
+		"etiqueta": "04 / Digital events",
+		"titulo": "Events that happen online too",
+		"lead": "Microsites, attendee registration and live streaming so your event works before, during and after the day.",
+		"imagen": "/img/servicios/eventos-digitales.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/brand-studio",
+		"etiqueta": "05 / Brand Studio",
+		"titulo": "Brands with character",
+		"lead": "We give shape to what makes you unique and share it with the world.",
+		"imagen": "/img/servicios/brand-studio.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/foto-y-video",
+		"etiqueta": "06 / Photo and video",
+		"titulo": "Images that tell your story",
+		"lead": "Photo and video for brands, artists, churches and events, from concept to final cut.",
+		"imagen": "/img/servicios/foto-y-video.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/visuales-y-3d",
+		"etiqueta": "07 / Visuals and 3D",
+		"titulo": "Visuals that let people see your music",
+		"lead": "Visuals and 3D animation for artists, musicians, churches, events and brands.",
+		"imagen": "/img/servicios/visuales-y-3d.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/produccion-musical",
+		"etiqueta": "08 / Music production",
+		"titulo": "From idea to finished track",
+		"lead": "Production, recording, mixing and mastering for artists, churches and brands.",
+		"imagen": "/img/servicios/produccion-musical.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/audio-e-iluminacion",
+		"etiqueta": "09 / Sound and lighting",
+		"titulo": "Sound clear, look incredible",
+		"lead": "Sound and lighting design, installation and operation for events, concerts and churches.",
+		"imagen": "/img/servicios/audio-e-iluminacion.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/infraestructura-y-soporte",
+		"etiqueta": "Infrastructure and support",
+		"titulo": "What keeps everything running",
+		"lead": "IT support, networks and servers to keep your systems running every day.",
+		"imagen": "/img/servicios/infraestructura-y-soporte.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/tech-supply",
+		"etiqueta": "Tech Supply",
+		"titulo": "Hardware and equipment, carefully chosen",
+		"lead": "We select and supply reliable tech components to build, maintain and scale your systems.",
+		"imagen": "/img/servicios/tech-supply.svg",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/contacto",
+		"etiqueta": "Contact",
+		"titulo": "Got an idea that hasn’t taken shape yet?",
+		"lead": "Tell us about your project and we’ll get back to you with a proposed next step.",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/privacy",
+		"etiqueta": "Legal · Privacy",
+		"titulo": "Your information, looked after.",
+		"lead": "Privacy Policy",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/terms",
+		"etiqueta": "Legal · Terms of service",
+		"titulo": "Clear rules for using our services.",
+		"lead": "Terms of Service",
+		"lang": "en"
+	},
+	{
+		"archivo": "en/tyc",
+		"etiqueta": "Legal · Terms of sale",
+		"titulo": "Buying from us, no fine print.",
+		"lead": "General Terms and Conditions of Sale",
+		"lang": "en"
 	}
 ]

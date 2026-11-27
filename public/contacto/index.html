@@ -7,8 +7,12 @@
 <meta name="description" content="Cuéntanos tu proyecto. Escríbenos por el formulario, por correo o por WhatsApp y te respondemos con una propuesta de siguiente paso. ISNOM, Ciudad de México.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://isnom.org/contacto/">
+<link rel="alternate" hreflang="es-MX" href="https://isnom.org/contacto/">
+<link rel="alternate" hreflang="en" href="https://isnom.org/en/contact/">
+<link rel="alternate" hreflang="x-default" href="https://isnom.org/contacto/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="ISNOM">
 <meta property="og:url" content="https://isnom.org/contacto/">
 <meta property="og:title" content="Contacto · ISNOM">
@@ -28,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Karla:wght@400;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261118053523">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contacto · ISNOM","url":"https://isnom.org/contacto/","about":{"@id":"https://isnom.org/#organizacion","@type":"Organization","name":"ISNOM","address":{"@type":"PostalAddress","addressLocality":"Ciudad de México","addressCountry":"MX"}}}</script>
+<link rel="stylesheet" href="/css/site.css?v=20261127001609">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contacto · ISNOM","url":"https://isnom.org/contacto/","inLanguage":"es-MX","about":{"@id":"https://isnom.org/#organizacion","@type":"Organization","name":"ISNOM","address":{"@type":"PostalAddress","addressLocality":"Ciudad de México","addressCountry":"MX"}}}</script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -45,6 +49,7 @@
       <li><a class="label" href="/contacto/">Contacto</a></li>
     </ul>
   </nav>
+  <nav class="idioma" aria-label="Idioma"><a href="/contacto/" lang="es" hreflang="es" aria-current="true">ES</a><a href="/en/contact/" lang="en" hreflang="en">EN</a></nav>
 </header>
 
 <main id="contenido">
@@ -67,7 +72,8 @@
 
 <section class="section contacto grid" aria-label="Formulario y datos de contacto">
   <div class="contacto-form">
-    <form id="form-contacto" action="/api/contacto" method="post" novalidate>
+    <form id="form-contacto" action="/api/contacto" method="post" novalidate data-lang="es">
+      <input type="hidden" name="idioma" value="es">
       <div class="campo-doble">
         <label class="campo"><span class="label">Nombre</span><input name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="120"></label>
         <label class="campo"><span class="label">Correo</span><input name="correo" type="email" autocomplete="email" required maxlength="200"></label>
@@ -212,6 +218,6 @@
 })();
 </script>
 <script src="/js/typed.js?v=202611160207" defer></script>
-<script src="/js/contacto.js?v=20261116221556" defer></script>
+<script src="/js/contacto.js?v=20261127000809" defer></script>
 </body>
 </html>
