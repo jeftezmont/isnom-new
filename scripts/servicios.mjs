@@ -1505,9 +1505,9 @@ ${x.b.map((b) => Array.isArray(b) ? `      <ul>${b.map((li) => `<li>${enlazar(li
     <section id="contacto-legal" class="legal-contacto">
       <h3 class="h3s"><span class="legal-num">${d.secciones.length + 1}.</span> ${tr("Contacto", "Contact")}</h3>
       <p>${esc(d.contacto)}</p>
-      <p><strong>${d.slug === "tyc" ? tr("Grupo ISNOM · Relaciones Comerciales", "Grupo ISNOM · Business Relations") : "ISNOM Studios · Shalah · Polaris"}</strong><br>
+      <p><strong>${d.slug === "tyc" ? tr("Grupo ISNOM · Relaciones Comerciales", "Grupo ISNOM · Business Relations") : "ISNOM Studios · Shalah · Kimá"}</strong><br>
       ${tr("Correo", "Email")}: <a class="js-mail" data-u="${d.slug === "tyc" ? "hola" : "jefte"}" data-d="isnom.org" href="${P("/contacto/")}">${d.slug === "tyc" ? "hola" : "jefte"} [${tr("arroba", "at")}] isnom.org</a><br>
-      ${tr("Sitio web", "Website")}: <a href="https://isnom.org">https://isnom.org</a>${d.slug === "tyc" ? `<br>${tr("Formulario", "Form")}: <a href="${P("/contacto/")}">isnom.org${P("/contacto/").replace(/\/$/, "")}</a>` : `<br>Shalah: <a href="https://send.isnom.org">https://send.isnom.org</a><br>Polaris: <a href="https://polaris.isnom.dev">https://polaris.isnom.dev</a>`}</p>
+      ${tr("Sitio web", "Website")}: <a href="https://isnom.org">https://isnom.org</a>${d.slug === "tyc" ? `<br>${tr("Formulario", "Form")}: <a href="${P("/contacto/")}">isnom.org${P("/contacto/").replace(/\/$/, "")}</a>` : `<br>Shalah: <a href="https://send.isnom.org">https://send.isnom.org</a><br>Kimá: <a href="https://kima.isnom.dev">https://kima.isnom.dev</a>`}</p>
     </section>
   </article>
 </section>
