@@ -625,3 +625,4 @@ a.conste-item:hover,a.conste-item:focus-visible{background:var(--olive-claro);te
 @media (max-width:720px){.site-header nav.idioma{display:flex;position:static;padding:0;border:0;background:none;order:2;margin-left:auto}.menu-toggle{order:3}}
 /* Constelación: si la última fila queda con una sola pieza en escritorio, ocupa todo el ancho */
 @media (min-width:721px){.conste li:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media (min-width:721px){.conste{grid-template-columns:repeat(6,minmax(0,1fr))}.conste li{grid-column:span 2}.conste li:last-child:nth-child(3n+2),.conste li:nth-last-child(2):nth-child(3n+1){grid-column:span 3}.conste li:last-child:nth-child(3n+1){grid-column:1/-1}}
